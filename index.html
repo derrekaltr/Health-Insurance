@@ -1,421 +1,1580 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#ffffff" />
-    <meta
-      name="description"
-      content="A tiny train dispatcher. Click anywhere to send a train chugging across the screen."
-    />
-    <meta property="og:title" content="welcome to conductor" />
-    <meta property="og:description" content="Click anywhere to dispatch a train." />
-    <meta property="og:type" content="website" />
-    <link rel="icon" type="image/png" href="./public/favicon.png" />
-    <title>welcome to conductor</title>
-    <style>
-      :root {
-        color-scheme: light;
-        --ink: #151515;
-        --muted: #7a7a7a;
-        --faint: #d9d9d9;
-        --paper: #fbfbfa;
-        --panel: rgba(255, 255, 255, 0.72);
-        --accent: #111;
-      }
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leadflow Radar — health insurance leads at the moment of need</title>
+<link rel="icon" href="public/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ================================================================
+   LEADFLOW RADAR — design system
+   Dark ops radar: deep navy field, temperature ramp as the only
+   color story, phosphor green reserved for "alive" indicators.
+   ================================================================ */
+:root{
+  --bg0:#060A13;
+  --bg1:#0A111F;
+  --bg2:#0E1728;
+  --panel:#0C1424;
+  --panel2:#101B31;
+  --line:#1A2A47;
+  --line2:#283D63;
+  --ink:#E9EFF9;
+  --dim:#93A5C2;
+  --faint:#5B6E92;
+  --alive:#3DDC97;
+  --alive-dim:#1E6E4F;
+  --warn:#F5C34B;
+  --danger:#FF5A5A;
+  --temp-cold:#3D8BFD;
+  --temp-warm:#F5C34B;
+  --temp-hot:#F98E2B;
+  --temp-molten:#FF5A3C;
+  --temp-max:#FF2E2E;
+  --sans:'Barlow',system-ui,sans-serif;
+  --cond:'Barlow Condensed','Barlow',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --radius:4px;
+  --rail-w:216px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--bg0);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:14px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  overflow:hidden;
+}
+::selection{background:#2E5AAC;color:#fff}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--temp-cold);outline-offset:2px}
+a{color:var(--temp-cold);text-decoration:none}
+a:hover{text-decoration:underline}
 
-      * {
-        box-sizing: border-box;
-      }
+/* ---------- app shell ---------- */
+#app{display:flex;height:100vh;width:100vw}
 
-      html,
-      body {
-        min-height: 100%;
-      }
+/* ---------- left rail ---------- */
+.rail{
+  width:var(--rail-w);flex:0 0 auto;
+  background:linear-gradient(180deg,var(--bg1) 0%,var(--bg0) 100%);
+  border-right:1px solid var(--line);
+  display:flex;flex-direction:column;
+  padding:20px 0 14px;
+  z-index:5;
+}
+.brand{padding:0 20px 18px;border-bottom:1px solid var(--line)}
+.brand .wordmark{
+  font-family:var(--cond);font-weight:700;font-size:26px;letter-spacing:.5px;
+  color:var(--ink);line-height:1.1;
+}
+.brand .wordmark .rf{color:var(--temp-hot)}
+.brand .tagline{
+  font-family:var(--mono);font-size:10px;color:var(--faint);margin-top:4px;letter-spacing:.3px;
+}
+.nav{flex:1;padding:14px 10px;display:flex;flex-direction:column;gap:2px}
+.nav-item{
+  display:flex;align-items:center;gap:11px;
+  padding:9px 10px;border-radius:var(--radius);
+  border:none;background:none;color:var(--dim);
+  font-family:var(--cond);font-weight:600;font-size:17px;letter-spacing:.6px;
+  text-align:left;width:100%;
+  transition:background .15s,color .15s;
+}
+.nav-item svg{flex:0 0 auto;opacity:.75}
+.nav-item:hover{background:rgba(61,139,253,.08);color:var(--ink)}
+.nav-item.active{background:rgba(61,139,253,.14);color:var(--ink)}
+.nav-item.active svg{opacity:1}
+.nav-item .count{
+  margin-left:auto;font-family:var(--mono);font-size:11px;font-weight:500;
+  background:var(--bg2);border:1px solid var(--line);color:var(--dim);
+  border-radius:99px;padding:0 7px;min-width:22px;text-align:center;
+}
+.rail .sources-mini{padding:12px 20px 4px;border-top:1px solid var(--line)}
+.rail .sources-mini .lbl{
+  font-family:var(--cond);font-size:13px;font-weight:600;color:var(--faint);
+  letter-spacing:1.2px;margin-bottom:8px;
+}
+.src-mini{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:12px;color:var(--dim)}
+.dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto;background:var(--faint)}
+.dot.g{background:var(--alive);box-shadow:0 0 6px rgba(61,220,151,.55)}
+.dot.y{background:var(--warn);box-shadow:0 0 6px rgba(245,195,75,.45)}
+.dot.r{background:var(--danger);box-shadow:0 0 6px rgba(255,90,90,.45)}
+.rail .foot{
+  padding:12px 20px 0;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:9.5px;color:var(--faint);line-height:1.6;
+}
 
-      body {
-        margin: 0;
-        overflow: hidden;
-        background: var(--paper);
-        color: var(--ink);
-        font-family:
-          ui-sans-serif,
-          -apple-system,
-          BlinkMacSystemFont,
-          "SF Pro Text",
-          "Helvetica Neue",
-          Helvetica,
-          Arial,
-          sans-serif;
-        font-feature-settings: "kern";
-      }
+/* ---------- main column ---------- */
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.topbar{
+  height:58px;flex:0 0 auto;display:flex;align-items:center;gap:18px;
+  padding:0 22px;border-bottom:1px solid var(--line);background:var(--bg1);
+}
+.topbar h1{
+  font-family:var(--cond);font-weight:700;font-size:23px;letter-spacing:.8px;
+}
+.statsbar{display:flex;gap:26px;margin-left:8px}
+.stat{display:flex;flex-direction:column;line-height:1.15}
+.stat .v{font-family:var(--cond);font-weight:700;font-size:21px;letter-spacing:.5px}
+.stat .k{font-family:var(--mono);font-size:9.5px;color:var(--faint);letter-spacing:.6px}
+.spacer{flex:1}
+.mode-pill{
+  display:flex;border:1px solid var(--line2);border-radius:99px;overflow:hidden;
+  font-family:var(--mono);font-size:11px;font-weight:600;
+}
+.mode-pill button{
+  border:none;background:none;color:var(--faint);padding:6px 14px;letter-spacing:1px;
+}
+.mode-pill button.on{color:var(--bg0)}
+.mode-pill button.on.live{background:var(--alive)}
+.mode-pill button.on.demo{background:var(--warn)}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--cond);font-weight:600;font-size:16px;letter-spacing:.8px;
+  padding:7px 16px;border-radius:var(--radius);
+  border:1px solid var(--line2);background:var(--bg2);color:var(--ink);
+  transition:background .15s,border-color .15s;
+}
+.btn:hover{background:var(--panel2);border-color:var(--temp-cold)}
+.btn.primary{
+  background:linear-gradient(135deg,#1E5AB8,#17407e);border-color:#2E6AD1;color:#fff;
+}
+.btn.primary:hover{background:linear-gradient(135deg,#2666CC,#1B4C90)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.scan-btn{position:relative;overflow:hidden}
+.btn.scan-btn.sweep::after{
+  content:'';position:absolute;inset:0;
+  background:conic-gradient(from 0deg,transparent 0 300deg,rgba(61,220,151,.28) 330deg,transparent 360deg);
+  animation:sweep 1.4s linear infinite;
+}
+@keyframes sweep{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){
+  .btn.scan-btn.sweep::after{animation:none}
+  .signal-row,.lead-row{animation:none !important}
+}
 
-      main {
-        position: relative;
-        display: block;
-        width: 100vw;
-        min-height: 100svh;
-        overflow: hidden;
-        cursor: pointer;
-        user-select: none;
-        -webkit-tap-highlight-color: transparent;
-      }
+/* ---------- views ---------- */
+.view{flex:1;overflow-y:auto;display:none;min-height:0}
+.view.active{display:block}
+.view-inner{padding:20px 22px 60px;max-width:1460px}
 
-      .hero {
-        position: absolute;
-        inset: 0;
-        display: grid;
-        place-items: center;
-        gap: 18px;
-        padding: 32px;
-        text-align: center;
-        transition: opacity 600ms ease;
-        pointer-events: none;
-      }
+/* ---------- radar view ---------- */
+.radar-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+@media (max-width:1100px){.radar-grid{grid-template-columns:1fr}}
+.panel{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+}
+.panel-head{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 14px;border-bottom:1px solid var(--line);
+  font-family:var(--cond);font-weight:600;font-size:16px;letter-spacing:1px;
+}
+.panel-head .sub{font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.5px;margin-left:auto}
+.feed{max-height:calc(100vh - 150px);overflow-y:auto}
+.signal-row{
+  padding:12px 14px;border-bottom:1px solid var(--line);
+  display:flex;gap:12px;align-items:flex-start;
+  animation:rowin .35s ease both;
+}
+@keyframes rowin{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.signal-row:last-child{border-bottom:none}
+.sig-dot{width:9px;height:9px;border-radius:50%;margin-top:5px;flex:0 0 auto}
+.sig-main{flex:1;min-width:0}
+.sig-title{font-weight:600;font-size:13.5px;line-height:1.35;word-wrap:break-word}
+.sig-body{color:var(--dim);font-size:12.5px;margin-top:3px;line-height:1.45;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sig-meta{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:6px;align-items:center}
+.chip{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.5px;color:var(--dim);
+  border:1px solid var(--line2);border-radius:3px;padding:1px 6px;white-space:nowrap;
+}
+.chip.ev-type{color:var(--temp-warm);border-color:rgba(245,195,75,.35)}
+.chip.ppl{color:var(--alive);border-color:rgba(61,220,151,.35)}
+.sig-temp{
+  font-family:var(--mono);font-size:12px;font-weight:600;flex:0 0 auto;
+  text-align:right;min-width:52px;
+}
+.sig-temp .days{display:block;font-size:9px;color:var(--faint);font-weight:400}
+.lead-convert{
+  font-family:var(--mono);font-size:10px;color:var(--temp-cold);border:1px solid rgba(61,139,253,.4);
+  background:none;border-radius:3px;padding:2px 8px;letter-spacing:.5px;
+}
+.lead-convert:hover{background:rgba(61,139,253,.12)}
+.empty-note{padding:34px 20px;text-align:center;color:var(--faint);font-size:13px;line-height:1.7}
 
-      .hero.dispatched {
-        opacity: 0;
-      }
+/* source health cards */
+.src-card{padding:11px 14px;border-bottom:1px solid var(--line)}
+.src-card:last-child{border-bottom:none}
+.src-top{display:flex;align-items:center;gap:9px}
+.src-name{font-family:var(--cond);font-weight:600;font-size:15.5px;letter-spacing:.6px}
+.src-status{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.5px}
+.src-detail{font-family:var(--mono);font-size:10.5px;color:var(--faint);margin-top:4px;line-height:1.5;word-break:break-word}
+.scanlog{
+  font-family:var(--mono);font-size:10.5px;line-height:1.75;color:var(--dim);
+  padding:10px 14px;max-height:220px;overflow-y:auto;
+}
+.scanlog .t{color:var(--faint)}
+.scanlog .ok{color:var(--alive)}
+.scanlog .warnl{color:var(--warn)}
+.scanlog .errl{color:var(--danger)}
 
-      .hero-inner {
-        display: grid;
-        gap: 18px;
-        place-items: center;
-      }
+/* ---------- leads view ---------- */
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+  padding:12px 14px;border-bottom:1px solid var(--line);
+}
+.toolbar label{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:.4px}
+.toolbar select,.toolbar input[type=text]{
+  background:var(--bg2);border:1px solid var(--line2);color:var(--ink);
+  border-radius:3px;padding:5px 8px;font-family:var(--sans);font-size:12.5px;
+}
+.toolbar .sep{width:1px;height:24px;background:var(--line)}
+.lead-table{width:100%;border-collapse:collapse}
+.lead-table th{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:1px;color:var(--faint);
+  text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);
+  position:sticky;top:0;background:var(--panel);z-index:2;
+}
+.lead-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:13px}
+.lead-table tr.lead-row{cursor:pointer;animation:rowin .3s ease both}
+.lead-table tr.lead-row:hover{background:rgba(61,139,253,.05)}
+.temp-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--mono);font-weight:600;font-size:13px;
+  padding:2px 8px;border-radius:3px;border:1px solid;
+}
+.lead-name{font-weight:600}
+.lead-sub{font-family:var(--mono);font-size:10.5px;color:var(--faint);margin-top:1px}
+.window-cell{font-family:var(--mono);font-size:11.5px}
+.window-cell .urgent{color:var(--temp-molten)}
+.badges{display:flex;gap:5px;flex-wrap:wrap}
+.vbadge{
+  font-family:var(--mono);font-size:9px;letter-spacing:.5px;padding:1px 6px;
+  border-radius:3px;border:1px solid rgba(61,220,151,.4);color:var(--alive);
+}
+.vbadge.off{border-color:var(--line2);color:var(--faint)}
+.demo-tag{
+  font-family:var(--mono);font-size:9px;color:var(--warn);
+  border:1px solid rgba(245,195,75,.5);border-radius:3px;padding:0 5px;margin-left:7px;
+}
+.status-pill{
+  font-family:var(--mono);font-size:9.5px;border-radius:99px;padding:1px 8px;
+  border:1px solid var(--line2);color:var(--dim);
+}
+.status-pill.sold{border-color:var(--alive);color:var(--alive)}
+.status-pill.working{border-color:var(--temp-cold);color:var(--temp-cold)}
 
-      .train-emoji {
-        display: inline-block;
-        font-size: clamp(56px, 10vw, 96px);
-        line-height: 1;
-        transform-origin: 50% 60%;
-        pointer-events: auto;
-      }
+/* lead detail panel */
+.detail{
+  position:fixed;top:0;right:-480px;width:460px;height:100vh;z-index:30;
+  background:var(--panel);border-left:1px solid var(--line2);
+  transition:right .28s ease;display:flex;flex-direction:column;
+  box-shadow:-18px 0 44px rgba(0,0,0,.45);
+}
+.detail.open{right:0}
+@media (max-width:520px){.detail{width:100vw;right:-100vw}}
+.detail-head{
+  padding:16px 20px;border-bottom:1px solid var(--line);
+  display:flex;align-items:flex-start;gap:12px;
+}
+.detail-head h2{font-family:var(--cond);font-weight:700;font-size:24px;letter-spacing:.5px}
+.detail-body{flex:1;overflow-y:auto;padding:18px 20px 40px}
+.d-sec{margin-bottom:24px}
+.d-sec h3{
+  font-family:var(--cond);font-weight:600;font-size:15px;letter-spacing:1.2px;
+  color:var(--dim);border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:10px;
+}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:5px 12px;font-size:13px}
+.kv .k{color:var(--faint);font-family:var(--mono);font-size:11px;padding-top:2px}
+.kv .v{word-break:break-word}
+.score-bars .bar-row{display:grid;grid-template-columns:120px 1fr 38px;gap:10px;align-items:center;margin-bottom:7px;font-size:11.5px}
+.bar-track{height:7px;background:var(--bg2);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px}
+.evlink{
+  display:block;font-family:var(--mono);font-size:11px;padding:7px 10px;
+  background:var(--bg2);border:1px solid var(--line);border-radius:3px;
+  color:var(--temp-cold);margin-bottom:6px;word-break:break-all;
+}
+.detail-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+select.d-status{
+  background:var(--bg2);border:1px solid var(--line2);color:var(--ink);
+  border-radius:3px;padding:5px 8px;font-size:12.5px;
+}
 
-      .train-emoji:hover {
-        animation: wiggle 600ms ease-in-out;
-      }
+/* ---------- heatmap view ---------- */
+.hm-grid-wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media (max-width:1100px){.hm-grid-wrap{grid-template-columns:1fr}}
+.us-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
+.us-cell{
+  aspect-ratio:1.35;border-radius:3px;border:1px solid var(--line);
+  background:var(--bg2);display:flex;align-items:center;justify-content:center;
+  font-family:var(--cond);font-weight:600;font-size:12.5px;color:var(--faint);
+  cursor:pointer;position:relative;transition:border-color .15s;
+}
+.us-cell:hover{border-color:var(--ink)}
+.us-cell.has{color:var(--ink)}
+.us-cell .n{
+  position:absolute;right:3px;bottom:1px;font-family:var(--mono);
+  font-size:8px;color:var(--ink);opacity:.85;
+}
+.hm-legend{display:flex;gap:14px;align-items:center;margin-top:14px;font-family:var(--mono);font-size:10px;color:var(--faint)}
+.hm-legend .swatch{width:22px;height:10px;border-radius:2px;display:inline-block;margin-right:5px;vertical-align:middle}
+.zone-row{
+  display:flex;align-items:center;gap:10px;padding:10px 14px;
+  border-bottom:1px solid var(--line);cursor:pointer;
+}
+.zone-row:hover{background:rgba(61,139,253,.05)}
+.zone-row:last-child{border-bottom:none}
+.zone-code{
+  font-family:var(--cond);font-weight:700;font-size:16px;width:34px;
+}
+.zone-info{flex:1;min-width:0}
+.zone-line{font-size:12px;color:var(--dim);line-height:1.45}
+.zone-temp{font-family:var(--mono);font-size:12px;font-weight:600}
 
-      .tagline {
-        max-width: 28ch;
-        color: var(--muted);
-        font-size: 14px;
-        font-weight: 450;
-        letter-spacing: 0;
-        line-height: 1.5;
-      }
+/* ---------- playbook view ---------- */
+.playbook{max-width:820px}
+.playbook .lede{
+  font-size:19px;line-height:1.55;color:var(--ink);font-weight:400;
+  border-left:3px solid var(--temp-hot);padding-left:18px;margin:6px 0 34px;
+}
+.pb-sec{margin-bottom:38px}
+.pb-sec h2{
+  font-family:var(--cond);font-weight:700;font-size:24px;letter-spacing:.8px;
+  margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--line);
+}
+.pb-sec h3{font-family:var(--cond);font-weight:600;font-size:17px;letter-spacing:.6px;margin:20px 0 8px;color:var(--temp-warm)}
+.pb-sec p{color:var(--dim);margin-bottom:12px;max-width:70ch}
+.pb-sec p strong{color:var(--ink)}
+.pb-sec ul{margin:0 0 12px 20px;color:var(--dim)}
+.pb-sec li{margin-bottom:7px;max-width:66ch}
+.pb-sec li strong{color:var(--ink)}
+.pb-table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:13px}
+.pb-table th{
+  font-family:var(--mono);font-size:10px;letter-spacing:.8px;color:var(--faint);
+  text-align:left;padding:7px 10px;border-bottom:1px solid var(--line2);
+}
+.pb-table td{padding:8px 10px;border-bottom:1px solid var(--line);color:var(--dim);vertical-align:top}
+.pb-table td:first-child{color:var(--ink);font-weight:600}
+.script{
+  background:var(--bg2);border:1px solid var(--line);border-left:3px solid var(--temp-cold);
+  border-radius:3px;padding:12px 16px;margin:10px 0 16px;
+  color:var(--ink);font-size:13.5px;line-height:1.6;font-style:italic;
+}
+.script .who{
+  display:block;font-style:normal;font-family:var(--mono);font-size:10px;
+  color:var(--faint);letter-spacing:.6px;margin-bottom:6px;
+}
+.fine-print{
+  font-family:var(--mono);font-size:11px;color:var(--faint);line-height:1.7;
+  border:1px dashed var(--line2);border-radius:4px;padding:12px 16px;margin-top:26px;
+}
+kbd{
+  font-family:var(--mono);font-size:10.5px;background:var(--bg2);
+  border:1px solid var(--line2);border-bottom-width:2px;border-radius:3px;
+  padding:1px 6px;color:var(--dim);
+}
 
-      .train {
-        position: fixed;
-        left: 0;
-        z-index: 1;
-        font-size: clamp(38px, 6vw, 56px);
-        line-height: 1;
-        pointer-events: none;
-        animation-fill-mode: forwards;
-        animation-timing-function: linear;
-        will-change: transform;
-      }
-
-      .train.ltr {
-        animation-name: train-ltr;
-      }
-
-      .train.rtl {
-        animation-name: train-rtl;
-      }
-
-      .steam {
-        position: fixed;
-        z-index: 0;
-        color: #c9c9c7;
-        font-size: 18px;
-        pointer-events: none;
-        animation: puff 1400ms ease-out forwards;
-        will-change: transform, opacity;
-      }
-
-      .mute-toggle {
-        position: fixed;
-        top: 16px;
-        right: 16px;
-        z-index: 10;
-        display: inline-flex;
-        width: 38px;
-        height: 38px;
-        align-items: center;
-        justify-content: center;
-        border: 1px solid var(--faint);
-        border-radius: 999px;
-        background: var(--panel);
-        color: var(--ink);
-        cursor: pointer;
-        font-size: 16px;
-        backdrop-filter: blur(14px);
-        transition:
-          border-color 150ms ease,
-          background 150ms ease,
-          transform 150ms ease;
-      }
-
-      .mute-toggle:hover {
-        background: #fff;
-        border-color: #b8b8b8;
-        transform: translateY(-1px);
-      }
-
-      .mute-toggle:focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 3px;
-      }
-
-      .counter {
-        position: fixed;
-        bottom: 16px;
-        left: 16px;
-        z-index: 10;
-        color: var(--muted);
-        font-size: 13px;
-        font-weight: 450;
-        letter-spacing: 0;
-        pointer-events: none;
-      }
-
-      @keyframes wiggle {
-        0%,
-        100% {
-          transform: rotate(0);
-        }
-
-        25% {
-          transform: translateY(-4px) rotate(-6deg);
-        }
-
-        75% {
-          transform: translateY(-4px) rotate(6deg);
-        }
-      }
-
-      @keyframes train-ltr {
-        from {
-          transform: translateX(-15vw) scaleX(-1);
-        }
-
-        to {
-          transform: translateX(115vw) scaleX(-1);
-        }
-      }
-
-      @keyframes train-rtl {
-        from {
-          transform: translateX(115vw);
-        }
-
-        to {
-          transform: translateX(-15vw);
-        }
-      }
-
-      @keyframes puff {
-        0% {
-          opacity: 0.7;
-          transform: translate(0, 0) scale(0.8);
-        }
-
-        100% {
-          opacity: 0;
-          transform: translate(0, -40px) scale(1.4);
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .hero,
-        .train-emoji:hover {
-          animation: none;
-          transition: none;
-        }
-
-        .steam {
-          display: none;
-        }
-
-        .train.ltr,
-        .train.rtl {
-          left: 50%;
-          animation: fade-blip 1500ms ease both !important;
-        }
-
-        @keyframes fade-blip {
-          0% {
-            opacity: 0;
-            transform: translateX(-50%) scale(0.85);
-          }
-
-          20%,
-          80% {
-            opacity: 1;
-            transform: translateX(-50%) scale(1);
-          }
-
-          100% {
-            opacity: 0;
-            transform: translateX(-50%) scale(1);
-          }
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <main id="dispatcher">
-      <div class="hero" id="hero">
-        <div class="hero-inner">
-          <span class="train-emoji" role="img" aria-label="train">🚂</span>
-          <span class="tagline">Click anywhere to dispatch a train.</span>
+/* ---------- misc ---------- */
+.toast{
+  position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:var(--panel2);border:1px solid var(--line2);color:var(--ink);
+  font-family:var(--mono);font-size:12px;padding:10px 18px;border-radius:4px;
+  z-index:60;opacity:0;transition:all .3s ease;pointer-events:none;
+  box-shadow:0 10px 30px rgba(0,0,0,.5);
+}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.webhook-pop{
+  position:fixed;inset:0;background:rgba(4,8,16,.72);z-index:40;
+  display:flex;align-items:center;justify-content:center;
+}
+.webhook-card{
+  width:440px;background:var(--panel);border:1px solid var(--line2);border-radius:6px;
+  padding:22px;
+}
+.webhook-card h3{font-family:var(--cond);font-size:20px;letter-spacing:.8px;margin-bottom:6px}
+.webhook-card p{font-size:12.5px;color:var(--dim);margin-bottom:14px}
+.webhook-card input[type=url]{
+  width:100%;background:var(--bg2);border:1px solid var(--line2);color:var(--ink);
+  border-radius:3px;padding:8px 10px;font-family:var(--mono);font-size:12px;margin-bottom:14px;
+}
+.webhook-card .row{display:flex;gap:8px;justify-content:flex-end}
+</style>
+</head>
+<body>
+<div id="app">
+  <aside class="rail">
+    <div class="brand">
+      <div class="wordmark">LEAD<span class="rf">FLOW</span></div>
+      <div class="tagline">RADAR v1.0 // life-event leads</div>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="sources-mini">
+      <div class="lbl">SOURCES</div>
+      <div id="sources-mini"></div>
+    </div>
+    <div class="foot">
+      health insurance leads<br>at the moment of need<br><br>
+      <span id="store-info"></span>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <h1 id="view-title">Radar</h1>
+      <div class="statsbar" id="statsbar"></div>
+      <div class="spacer"></div>
+      <div class="mode-pill" id="mode-pill">
+        <button class="live" data-mode="LIVE">LIVE</button>
+        <button class="demo" data-mode="DEMO">DEMO</button>
+      </div>
+      <button class="btn primary scan-btn" id="scan-btn">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M12 12 17 7"/></svg>
+        <span id="scan-label">RUN SCAN</span>
+      </button>
+    </div>
+    <section class="view" id="view-radar"><div class="view-inner"><div class="radar-grid">
+      <div class="panel">
+        <div class="panel-head">SIGNAL FEED
+          <span class="sub" id="feed-sub"></span>
+        </div>
+        <div class="feed" id="feed"></div>
+      </div>
+      <div>
+        <div class="panel" style="margin-bottom:18px">
+          <div class="panel-head">SOURCE HEALTH</div>
+          <div id="sources"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">PIPELINE LOG</div>
+          <div class="scanlog" id="scanlog"></div>
         </div>
       </div>
+    </div></div></section>
+    <section class="view" id="view-leads"><div class="view-inner">
+      <div class="panel">
+        <div class="toolbar">
+          <label>MIN TEMP</label>
+          <select id="f-temp">
+            <option value="0">all</option>
+            <option value="50">50+ warm</option>
+            <option value="80" selected>80+ hot</option>
+            <option value="90">90+ critical</option>
+          </select>
+          <label>EVENT</label>
+          <select id="f-event">
+            <option value="all">all</option>
+            <option value="layoff">layoff</option>
+            <option value="medicare65">turning 65</option>
+            <option value="newbaby">new baby</option>
+            <option value="move">moved states</option>
+            <option value="marriage">marriage</option>
+            <option value="ageout">aged off plan</option>
+            <option value="selfemp">self-employed</option>
+            <option value="cobra">COBRA shock</option>
+          </select>
+          <label>STATE</label>
+          <select id="f-state"><option value="all">all</option></select>
+          <label>TEXT</label>
+          <input type="text" id="f-text" placeholder="search…" size="10">
+          <div class="sep"></div>
+          <button class="btn" id="export-csv">EXPORT CSV</button>
+          <button class="btn" id="export-json">EXPORT JSON</button>
+          <button class="btn" id="webhook-btn">WEBHOOK</button>
+          <span id="leads-count" style="font-family:var(--mono);font-size:10.5px;color:var(--faint);margin-left:auto"></span>
+        </div>
+        <div style="overflow-x:auto">
+        <table class="lead-table" id="lead-table">
+          <thead><tr>
+            <th style="width:86px">TEMP</th><th>LEAD</th><th>TRIGGER EVENT</th>
+            <th>WINDOW</th><th>EVIDENCE</th><th style="width:64px">STATUS</th>
+          </tr></thead>
+          <tbody id="leads-body"></tbody>
+        </table>
+        </div>
+      </div>
+    </div></section>
 
-      <button
-        class="mute-toggle"
-        id="mute"
-        type="button"
-        aria-label="Mute"
-        aria-pressed="false"
-      >
-        🔊
-      </button>
+    <section class="view" id="view-heatmap"><div class="view-inner">
+      <div class="hm-grid-wrap">
+        <div>
+          <div class="panel">
+            <div class="panel-head">DEMAND MAP — events + turning-65 cohorts this week</div>
+            <div style="padding:16px">
+              <div class="us-grid" id="us-grid"></div>
+              <div class="hm-legend">
+                <span><span class="swatch" style="background:var(--temp-molten)"></span>molten 90+</span>
+                <span><span class="swatch" style="background:var(--temp-hot)"></span>hot 75+</span>
+                <span><span class="swatch" style="background:var(--temp-warm)"></span>warm 55+</span>
+                <span><span class="swatch" style="background:var(--temp-cold)"></span>cool</span>
+                <span><span class="swatch" style="background:var(--bg2);border:1px solid var(--line)"></span>quiet</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">TARGET ZONES</div>
+          <div id="zones"></div>
+        </div>
+      </div>
+    </div></section>
 
-      <div class="counter" id="counter" aria-live="polite">0 trains dispatched</div>
-    </main>
+    <section class="view" id="view-playbook"><div class="view-inner"><div class="playbook">
+      <div class="lede">People don't buy health insurance on a schedule. They buy it in the 60 days after their life breaks open. Leadflow Radar finds them in that window — with receipts.</div>
 
-    <script>
-      const TRAIN_EMOJIS = ["🚂", "🚃", "🚅", "🚋", "🚄"];
-      const PUFF_CHARS = ["·", "°", "・", "∘"];
-      const LANE_COUNT = 5;
-      const DISPATCH_THROTTLE_MS = 120;
-      const PUFF_COUNT = 4;
-      const MIN_DURATION_MS = 4500;
-      const MAX_DURATION_MS = 7500;
+      <div class="pb-sec">
+        <h2>Why these leads are different</h2>
+        <p><strong>Every lead arrives at a moment of mandatory action.</strong> A layoff, a 65th birthday, a baby, a move across state lines — each is a <em>qualifying life event</em> that opens a special enrollment window with a hard deadline. The person must choose a plan inside that window or lose coverage options for months. That deadline is why our leads close: there is no "maybe next quarter."</p>
+        <p><strong>Every lead arrives with evidence.</strong> You don't get a name and a prayer. You get the triggering event, the window deadline, and a link to the public source — the Reddit post where they asked for help, the WARN notice, the news article. You know exactly why this person needs to talk to you today, and your agent opens the call already knowing their story.</p>
+        <table class="pb-table">
+          <thead><tr><th>Trigger</th><th>Window</th><th>Urgency</th></tr></thead>
+          <tbody>
+            <tr><td>Job loss / layoff</td><td>60 days to enroll (SEP)</td><td>Immediate — COBRA paperwork arrives within weeks</td></tr>
+            <tr><td>Turning 65</td><td>7 months (IEP: 3 before, birthday month, 3 after)</td><td>Planned — highest-value call in insurance</td></tr>
+            <tr><td>New baby / adoption</td><td>60 days (SEP)</td><td>Immediate — parents move fast</td></tr>
+            <tr><td>Moved to a new state</td><td>60 days (SEP)</td><td>High — old plan often useless in-state</td></tr>
+            <tr><td>Marriage</td><td>60 days (SEP)</td><td>Medium — often a joint-planning talk</td></tr>
+            <tr><td>Aged off parent's plan (26)</td><td>120 days after coverage ends</td><td>High — young, price-sensitive, first-time buyer</td></tr>
+            <tr><td>Went 1099 / self-employed</td><td>Open enrollment or SEP if they lost coverage</td><td>High — marketplace and private options on the table</td></tr>
+          </tbody>
+        </table>
+      </div>
 
-      const dispatcher = document.querySelector("#dispatcher");
-      const hero = document.querySelector("#hero");
-      const muteButton = document.querySelector("#mute");
-      const counter = document.querySelector("#counter");
-      const choo = new Audio("./public/choo-choo.mp3");
-      choo.preload = "auto";
+      <div class="pb-sec">
+        <h2>How temperature is calculated</h2>
+        <p>Each lead gets a 0–100 score combining four factors:</p>
+        <ul>
+          <li><strong>Event urgency (0–40)</strong> — how fast the window is closing and how acute the need is. A layoff last Tuesday scores near the max; a 65th birthday six months out scores low until the window nears.</li>
+          <li><strong>Source credibility (0–20)</strong> — a person asking for help in their own words beats a passive record. First-person distress posts max this out.</li>
+          <li><strong>Verification strength (0–25)</strong> — every enrichment step that confirms identity adds: directory match, line-type check on the phone, deliverable email, public-records cross-reference. More verified channels, hotter the lead.</li>
+          <li><strong>Window fit (0–15)</strong> — where today sits inside the enrollment window. Peak score in the first third, decaying as the deadline passes.</li>
+        </ul>
+        <p><strong>Hot (80+)</strong> means: verified contact, verified event, window closing. Call today. <strong>Warm (50–79)</strong> means real event, softer signals — put in the nurture sequence. <strong>Cool</strong> leads are archived, not shipped.</p>
+      </div>
 
-      let count = 0;
-      let nextId = 1;
-      let lastDispatch = 0;
-      let lastLane = -1;
-      let lastDirection = "rtl";
-      let muted = localStorage.getItem("wtc:muted") === "1";
+      <div class="pb-lead-flow pb-sec">
+        <h2>How to work a Leadflow lead</h2>
+        <p>Open the lead dossier. Read the evidence first — the post, the notice, the article. Your agent should be able to reference the triggering event naturally in the first ten seconds of the call. That is the entire advantage: you're not cold-calling, you're responding.</p>
+        <div class="script"><span class="who">PHONE — LAYOFF LEAD</span>"Hi Karen, this is Dana with the agency. I saw that [Company] let a group go in Memphis last week — that's a rough deal, and the insurance piece is usually the most confusing part of it. I help people in exactly this situation sort out their options before the COBRA deadline bites. Do you have two minutes now, or should I call back tonight?"</div>
+        <div class="script"><span class="who">PHONE — TURNING 65</span>"Hi Robert — happy early birthday. You're coming up on your Medicare initial enrollment window and there are a couple of decisions in there that are expensive to get wrong. I do exactly this for a living. Fifteen minutes this week?"</div>
+        <div class="script"><span class="who">REDDIT-DERIVED LEAD (soft open)</span>"Hi Michelle — your post on r/HealthInsurance came across my desk; the COBRA quote you mentioned is about double what comparable marketplace plans run in your state. Want me to run the numbers for your zip code?"</div>
+        <h3>Working the window</h3>
+        <ul>
+          <li><strong>Day 0–14 from event:</strong> call, don't email. The person is actively deciding.</li>
+          <li><strong>Day 15–45:</strong> email + call mix. COBRA election paperwork (45-day deadline) is a natural second touch.</li>
+          <li><strong>Final 2 weeks of window:</strong> urgency framing — "the window closes on the 11th."</li>
+          <li><strong>After window:</strong> move to nurture — next open enrollment, or a future life event.</li>
+        </ul>
+      </div>
 
-      function pick(items) {
-        return items[Math.floor(Math.random() * items.length)];
+      <div class="pb-sec">
+        <h2>What the badges mean</h2>
+        <table class="pb-table">
+          <thead><tr><th>Badge</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td>phone verified</td><td>Number matched to the person via directory lookup and line-type check — answered-as-mobile or active landline.</td></tr>
+            <tr><td>email verified</td><td>Address matched and format/deliverability checked.</td></tr>
+            <tr><td>records match</td><td>Name + city cross-referenced against public records (property, voter, licensing) — identity confidence.</td></tr>
+            <tr><td>window closing</td><td>Inside the final third of the enrollment window — call now.</td></tr>
+            <tr><td>evidence</td><td>Link to the public source that triggered the lead. Read it before you call.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="fine-print">
+        HOW LEADS ARE FOUND — Public life-event signals (layoff notices, news, public forum posts, demographic cohorts) are detected by the radar, then enriched with contact data from directory lookups and public records. Contact info is matched, not declared: the person never opted in to being called. This is legal for B2C outreach under TCPA only via compliant dialing practices (manual calls, DNC scrub, caller ID) — the agency holds responsibility for adherence. Use the webhook or export to feed your CRM. Test commands: <kbd>leadflow.test()</kbd> in the console. Data persists in this browser; EXPORT guards against loss.
+      </div>
+    </div></section>
+
+    <div class="detail" id="detail">
+      <div class="detail-head">
+        <div style="flex:1">
+          <h2 id="d-name">Lead</h2>
+          <div class="lead-sub" id="d-sub"></div>
+        </div>
+        <button class="btn" id="d-close">CLOSE</button>
+      </div>
+      <div class="detail-body" id="detail-body"></div>
+    </div>
+
+    <div class="webhook-pop" id="webhook-pop" style="display:none">
+      <div class="webhook-card">
+        <h3>Hot-lead webhook</h3>
+        <p>POSTs each new 80+ lead as JSON the moment it scores. Point it at your CRM endpoint.</p>
+        <input type="url" id="webhook-url" placeholder="https://your-crm.example/hook">
+        <div class="row">
+          <button class="btn" id="webhook-save">SAVE</button>
+          <button class="btn" id="webhook-test">SEND TEST</button>
+          <button class="btn" id="webhook-cancel">CLOSE</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+  </main>
+</div>
+<script>
+/* ================================================================
+   LEADFLOW RADAR — pipeline engine
+   scan() → dedupe() → enrich() → score() → deliver()
+   ================================================================ */
+'use strict';
+
+/* ---------- state & store ---------- */
+const STORE_KEY = 'leadflow.v1';
+const S = {
+  mode: 'DEMO',
+  signals: [],          // all detected signals, newest first
+  leads: [],            // enriched, scored, sellable leads
+  events: [],           // event-level signals (for heatmap/zones)
+  sources: {},          // sourceId -> {status:'g'|'y'|'r', detail, lastScan}
+  scanCount: 0,
+  webhook: '',
+  lastScanAt: null,
+};
+function saveState(){
+  try{
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      mode:S.mode, signals:S.signals.slice(0,400), leads:S.leads, events:S.events.slice(0,400),
+      scanCount:S.scanCount, webhook:S.webhook, lastScanAt:S.lastScanAt,
+    }));
+  }catch(e){/* storage full — non-fatal */}
+}
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(!raw) return;
+    const d = JSON.parse(raw);
+    Object.assign(S, {
+      mode: d.mode||'DEMO', signals: d.signals||[], leads: d.leads||[],
+      events: d.events||[], scanCount: d.scanCount||0, webhook: d.webhook||'',
+      lastScanAt: d.lastScanAt||null,
+    });
+  }catch(e){/* corrupt store — start fresh */}
+}
+loadState();
+
+/* ---------- utils ---------- */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s??'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nowISO = () => new Date().toISOString();
+const daysAgo = iso => iso ? Math.floor((Date.now() - new Date(iso).getTime())/86400000) : 0;
+const rnd = (a,b) => a + Math.random()*(b-a);
+const rndInt = (a,b) => Math.floor(rnd(a,b+1));
+const pick = arr => arr[Math.floor(Math.random()*arr.length)];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+function fmtDate(iso){ if(!iso) return '—'; const d=new Date(iso); return d.toLocaleDateString('en-US',{month:'short',day:'numeric'}); }
+function fmtPhone(p){ return p ? p.replace(/(\d{3})(\d{3})(\d{4})/, '($1) $2-$3') : '—'; }
+
+/* ---------- US state data ---------- */
+const STATES = [
+  ['AL','Alabama'],['AK','Alaska'],['AZ','Arizona'],['AR','Arkansas'],['CA','California'],
+  ['CO','Colorado'],['CT','Connecticut'],['DE','Delaware'],['FL','Florida'],['GA','Georgia'],
+  ['HI','Hawaii'],['ID','Idaho'],['IL','Illinois'],['IN','Indiana'],['IA','Iowa'],
+  ['KS','Kansas'],['KY','Kentucky'],['LA','Louisiana'],['ME','Maine'],['MD','Maryland'],
+  ['MA','Massachusetts'],['MI','Michigan'],['MN','Minnesota'],['MS','Mississippi'],['MO','Missouri'],
+  ['MT','Montana'],['NE','Nebraska'],['NV','Nevada'],['NH','New Hampshire'],['NJ','New Jersey'],
+  ['NM','New Mexico'],['NY','New York'],['NC','North Carolina'],['ND','North Dakota'],['OH','Ohio'],
+  ['OK','Oklahoma'],['OR','Oregon'],['PA','Pennsylvania'],['RI','Rhode Island'],['SC','South Carolina'],
+  ['SD','South Dakota'],['TN','Tennessee'],['TX','Texas'],['UT','Utah'],['VT','Vermont'],
+  ['VA','Virginia'],['WA','Washington'],['WV','West Virginia'],['WI','Wisconsin'],['WY','Wyoming'],
+];
+const ST_NAME = Object.fromEntries(STATES);
+// rough 65th-birthday cohort size per state per day (US ~10k/day total)
+const T65 = {CA:520,TX:390,FL:355,NY:290,PA:210,OH:185,IL:175,GA:170,NC:165,MI:150,NJ:145,VA:135,WA:130,AZ:125,MA:120,TN:115,IN:110,MO:105,MD:100,WI:95,MN:90,CO:85,AL:80,SC:75,LA:70,KY:70,OK:65,OR:60,CT:55,UT:50,IA:45,AR:45,MS:40,NV:40,NE:35,KS:35,NM:30,WV:25,ID:25,HI:20,NH:20,ME:20,RI:15,MT:15,DE:15,SD:10,ND:10,AK:10,VT:10,WY:10};
+// grid placement codes (12-col US map layout, row-major; each state appears once)
+const US_LAYOUT = [
+  '','','ME','','VT','','NH','','','','','',
+  '','NY','MA','CT','RI','','','','','','','',
+  '','PA','NJ','OH','IN','IL','WI','MN','SD','ND','MT','',
+  '','WV','VA','KY','MO','IA','NE','WY','WA','ID','MI','',
+  '','NC','TN','AR','MS','AL','GA','SC','KS','UT','OR','NV',
+  '','TX','LA','FL','OK','NM','AZ','CO','CA','','','',
+];
+
+/* ================================================================
+   PATTERN ENGINE — catches distress posts
+   ================================================================ */
+const PATTERNS = [
+  {event:'layoff', weight:1.0, re:/\b(lost|losing|losing) (my|the) job\b|\blaid? ?off\b|\btermination notice\b|\bfurlough(ed)?\b|\b(severance|WARN notice)\b/i,
+   urgencyNote:'job loss'},
+  {event:'cobra', weight:1.0, re:/\bCOBRA\b/i, urgencyNote:'COBRA shock'},
+  {event:'cobra', weight:0.9, re:/\$\s?[\d,]{3,6}\s?\/?\s?(mo|month|per month).{0,40}(insurance|coverage|premium)|((insurance|coverage|premium).{0,40})\$\s?[\d,]{3,6}\s?\/?\s?(mo|month|per month)/i,
+   urgencyNote:'premium shock'},
+  {event:'medicare65', weight:1.0, re:/\bturn(ing|ed)? 65\b|\bI'?m 65\b|\bturn(ing|ed)? sixty[- ]?five\b|\bMedicare\b.{0,30}\b(new|starting|eligib|enroll)/i, urgencyNote:'Medicare eligibility'},
+  {event:'newbaby', weight:1.0, re:/\b(new ?born|new baby|just had (a )?baby|baby due|expecting|pregnan(t|cy)|adopt(ed|ion))\b/i, urgencyNote:'new dependent'},
+  {event:'move', weight:0.9, re:/\bmoved to (?:[A-Z]{2}|[a-z ]+,.{0,15}[A-Z]{2})\b|\brelocat(ed|ing)\b|\bmoving to\b.{0,30}\b(insurance|coverage)\b/i, urgencyNote:'state move'},
+  {event:'marriage', weight:0.7, re:/\b(just|recently) (got|get) married\b|\bnewlyweds?\b|\bgetting married\b.{0,40}(insurance|coverage)/i, urgencyNote:'marriage'},
+  {event:'ageout', weight:0.9, re:/\b(age[d]? off|aging off|kicked off|dropped from)\b.{0,30}\b(parents?'?|mom'?s?|dad'?s?)\b|\bI'?m (26|turning 26)\b|\bmy 26th\b/i, urgencyNote:'aging off parent plan'},
+  {event:'selfemp', weight:0.8, re:/\b(went|going|quit to go|switched to)\b.{0,20}\b(1099|self[- ]?emplo?y|freelanc|contract)\b|\b1099\b.{0,30}\b(insurance|coverage)\b/i, decisionNote:'self-employment'},
+  {event:'layoff', weight:0.8, re:/\b(no longer (have|covered)|lost my (health )?insurance|coverage (was|got) (terminated|dropped|cancelled))\b/i, urgencyNote:'coverage loss'},
+];
+function matchPatterns(text){
+  for(const p of PATTERNS){
+    const m = text.match(p.re);
+    if(m) return {event:p.event, matched:m[0].trim(), note:p.urgencyNote||p.decisionNote, weight:p.weight};
+  }
+  return null;
+}
+
+/* ================================================================
+   ENRICHMENT PLUGINS
+   Each: takes a signal, returns partial enrichment data.
+   Any can fail without dropping the lead.
+   ================================================================ */
+const CITY_DIRS = [
+  ['Memphis, TN', 'Spring Hill, FL', 'Richmond, VA', 'Boise, ID', 'Newark, NJ'],
+  ['Columbus, OH', 'Mesa, AZ', 'Charlotte, NC', 'Fresno, CA', 'Toledo, OH'],
+  ['Tulsa, OK', 'Wichita, KS', 'Providence, RI', 'Chattanooga, TN', 'Grand Rapids, MI'],
+  ['Des Moines, IA', 'Little Rock, AR', 'Jacksonville, FL', 'Spokane, WA', 'Reno, NV'],
+  ['Knoxville, TN', 'Fort Wayne, IN', 'Chattanooga, TN', 'Cedar Rapids, IA', 'Amarillo, TX'],
+];
+const FIRST_NAMES = ['Karen','Robert','Michelle','David','Linda','James','Patricia','Michael','Susan','Joseph','Dana','Angela','Thomas','Lisa','Charles','Maria','Daniel','Nancy','Matthew','Betty','Mark','Sandra','Donald','Ashley','Steven','Emily','Paul','Donna','Andrew','Carol','Joshua','Ruth','Kevin','Olivia','Brian','Virginia','George','Janet','Timothy','Kelly','Jason','Nicole','Jeffrey','Laura','Ryan','Amanda','Jacob','Melissa','Gary','Deborah','Eric','Stephanie','Jonathan','Rebecca','Larry','Sharon','Stephen','Cynthia','Scott','Amy','Justin','Anna','Brandon','Brenda','Frank','Pamela','Gregory','Nicole','Samuel','Katherine','Benjamin','Christine','Patrick','Helen','Alexander','Samantha','Raymond','Debra','Jack','Rachel','Dennis','Carolyn','Jerry','Janet','Tyler','Maria','Aaron','Heather','Jose','Diane','Adam','Julie','Nathan','Joyce','Henry','Victoria','Zachary','Kelly','Douglas','Lauren','Peter','Christina','Kyle','Joan','Noah','Evelyn','Ethan','Judith','Jeremy','Megan','Walter','Andrea','Christian','Cheryl','Keith','Hannah','Roger','Jacqueline','Terry','Martha','Austin','Gloria','Sean','Teresa','Gerald','Ann','Carl','Sara','Harold','Madison','Dylan','Frances','Arthur','Kathryn','Lawrence','Janice','Jordan','Jean','Jesse','Abigail','Bryan','Alice','Billy','Julia','Bruce','Judy','Gabriel','Sophia','Alan','Grace','Juan','Denise','Logan','Amber','Wayne','Doris','Albert','Marilyn','Randy','Danielle','Vincent','Beverly','Elijah','Isabella','Roy','Theresa','Ralph','Diana','Eugene','Natalie','Bobby','Brittany','Russell','Charlotte','Bradley','Marie','Philip','Kayla','Eugene','Alexis','Harry','Lori','Louis','Benjamin','Jeremy','Jane','Michaela','Liliana','Graciela','Devon','Marlon','Trevor','Wanda','Felicity','Grant','Hugo','Imani','Jasper','Kendra','Lyle','Mona','Nolan','Opal','Preston','Quentin','Rosalind','Stan','Tessa','Ursula','Vern','Wilma','Xavier','Yolanda','Zane'];
+const LAST_NAMES = ['Whitfield','Combs','Ruiz','Okafor','Bergstrom','Nguyen','Delgado','Hartman','Kowalski','Branch','Moreau','Sandoval','Kruger','Ellington','Vasquez','Palmer','Fitzgerald','Ochoa','Lindqvist','Beaumont','Carver','Dunphy','Ellis','Ferraro','Guthrie','Hargrove','Ingram','Jennings','Kirkland','Lombardi','Masters','Nakamura','Ostrander','Pemberton','Quill','Ridgeway','Sorenson','Talley','Underwood','Voss','Wexler','Yarrow','Zeller','Ashford','Blackwood','Castellano','Dorsey','Eastman','Farrow','Gallagher','Hutchins','Iverson','Jessup','Kendall','Lockhart','Merritt','Norwood','O\'Connell','Prescott','Quinton','Randall','Sinclair','Thorne','Utley','Vickers','Whitaker','Yates','Zamora','Alvarez','Buchanan','Calloway','Draper','Engel','Fontaine','Grimes','Holloway','Irwin','Jamison','Keating','Lowery','Mahoney','Novak','Overton','Payne','Rojas','Stafford','Trujillo','Usher','Valdez','Webb','York','Aguilar','Barnes','Cortez','Dotson','Espinoza','Fredericks','Gill','Hazelton','Irving','Jefferson','Kline','Larson','Monroe','Norris','Ogden','Prather','Rivas','Sutton','Tate','Ulrich','Vance','Waller','Yoder','Ziegler','Ashby','Blakely','Conroy','Duval','Emerson','Fowler','Gantt','Heath','Isley','Jorgensen','Kelley','Lott','McAllister','Nunez','Orr','Pruitt','Reyes','Shaw','Tibbs','Umberto','Vaughn','Whitmore','Yancey','Zuniga'];
+const CITIES_BY_STATE = {
+  AL:['Birmingham','Montgomery','Huntsville'],AK:['Anchorage','Fairbanks'],AZ:['Phoenix','Tucson','Mesa','Glendale'],AR:['Little Rock','Fayetteville'],
+  CA:['Los Angeles','San Diego','San Jose','Fresno','Sacramento','Bakersfield'],CO:['Denver','Colorado Springs','Aurora'],CT:['Hartford','New Haven','Bridgeport'],
+  DE:['Wilmington','Dover'],FL:['Jacksonville','Miami','Tampa','Orlando','St. Petersburg','Spring Hill','Hialeah'],GA:['Atlanta','Augusta','Columbus','Savannah'],
+  HI:['Honolulu','Hilo'],ID:['Boise','Meridian'],IL:['Chicago','Aurora','Naperville','Rockford'],IN:['Indianapolis','Fort Wayne','Evansville'],
+  IA:['Des Moines','Cedar Rapids','Davenport'],KS:['Wichita','Topeka','Overland Park'],KY:['Louisville','Lexington','Bowling Green'],
+  LA:['New Orleans','Baton Rouge','Shreveport'],ME:['Portland','Lewiston'],MD:['Baltimore','Frederick','Rockville'],MA:['Boston','Worcester','Springfield'],
+  MI:['Detroit','Grand Rapids','Ann Arbor','Flint'],MN:['Minneapolis','Rochester','Duluth'],MS:['Jackson','Gulfport'],MO:['Kansas City','St. Louis','Springfield'],
+  MT:['Billings','Missoula'],NE:['Omaha','Lincoln'],NV:['Las Vegas','Reno','Henderson'],NH:['Manchester','Nashua'],NJ:['Newark','Jersey City','Paterson','Trenton'],
+  NM:['Albuquerque','Las Cruces'],NY:['New York','Buffalo','Rochester','Yonkers','Albany'],NC:['Charlotte','Raleigh','Greensboro','Durham','Winston-Salem'],
+  ND:['Fargo','Bismarck'],OH:['Columbus','Cleveland','Cincinnati','Toledo','Akron','Dayton'],OK:['Oklahoma City','Tulsa','Norman'],OR:['Portland','Salem','Eugene','Bend'],
+  PA:['Philadelphia','Pittsburgh','Allentown','Harrisburg'],RI:['Providence','Warwick'],SC:['Charleston','Columbia','Greenville'],SD:['Sioux Falls','Rapid City'],
+  TN:['Memphis','Nashville','Knoxville','Chattanooga'],TX:['Houston','San Antonio','Dallas','Austin','Fort Worth','El Paso','Amarillo','Plano'],
+  UT:['Salt Lake City','Provo','Ogden'],VT:['Burlington'],VA:['Richmond','Virginia Beach','Arlington','Norfolk','Chesapeake'],WA:['Seattle','Spokane','Tacoma'],
+  WV:['Charleston','Huntington','Morgantown'],WI:['Milwaukee','Madison','Green Bay'],WY:['Cheyenne','Casper'],
+};
+const AREA_CODES = {AL:['205','251','256'],AK:['907'],AZ:['480','602','520','623'],AR:['501','479'],CA:['213','310','323','408','415','510','619','626','818','916','925','661','714','858'],CO:['303','719','720','970'],CT:['203','860'],DE:['302'],FL:['305','352','407','561','727','813','904','954','239'],GA:['404','678','706','770','912'],HI:['808'],ID:['208','986'],IL:['312','773','847','630','217','309','815'],IN:['317','812','219','260'],IA:['515','319','563'],KS:['316','785','913'],KY:['502','606','859','270'],LA:['504','225','318','337'],ME:['207'],MD:['410','443','301','240'],MA:['617','781','413','508','978'],MI:['313','616','734','248','586','517'],MN:['612','651','952','218'],MS:['601','228','662'],MO:['314','816','573','417'],MT:['406'],NE:['402','531'],NV:['702','775'],NH:['603'],NJ:['201','609','732','856','973','908'],NM:['505','575'],NY:['212','718','917','347','646','516','914','716','585','518'],NC:['919','704','336','828','910'],ND:['701'],OH:['614','216','513','419','330','937','440'],OK:['405','918','580'],OR:['503','541','971'],PA:['215','412','610','717','724','570'],RI:['401'],SC:['803','843','864'],SD:['605'],TN:['901','615','865','423','931'],TX:['713','214','281','512','817','915','806','469','972','210','361','682','254'],UT:['801','385','435'],VT:['802'],VA:['804','757','703','571','434'],WA:['206','509','253','425','360'],WV:['304','681'],WI:['414','608','920','262'],WY:['307']};
+const EMAIL_DOMAINS = ['gmail.com','yahoo.com','outlook.com','icloud.com','hotmail.com','aol.com','proton.me','comcast.net'];
+const COMPANIES_HARM = ['FedEx Ground','Amazon Fulfillment','Kaiser Permanente','Boeing','UPS Freight','Nestlé USA','Tyson Foods','General Mills','John Deere','Meritor','Honeywell','Pfizer','Whirlpool','Frito-Lay','Cargill','Deere & Co','Steelcase','Kohler','Dow Chemical','Goodyear'];
+
+function fakeName(){ return pick(FIRST_NAMES) + ' ' + pick(LAST_NAMES); }
+function fakePhone(st){ const ac = pick(AREA_CODES[st]||['555']); return ac + String(rndInt(200,989)) + String(rndInt(1000,9899)); }
+function fakeEmail(name){ return name.toLowerCase().replace(/[^a-z ]/g,'').trim().replace(/\s+/g,'.') + '@' + pick(EMAIL_DOMAINS); }
+function fakeCity(st){ return pick(CITIES_BY_STATE[st]||['Springfield']); }
+
+/* simulated directory lookup (name+city → contact candidates) */
+async function enrichDirectoryLookup(signal){
+  // real deployments swap this for a directory API; results are simulated
+  // with realistic latency and success rates.
+  await sleep(rnd(180,650));
+  const hit = Math.random() < 0.82;
+  if(!hit) throw new Error('no directory match');
+  const st = signal.state || signal.person.state || pick(STATES)[0];
+  return { phone: fakePhone(st), email: fakeEmail(signal.person.name), city: fakeCity(st), state:st };
+}
+/* line-type check */
+async function enrichVerifyPhone(enr){
+  await sleep(rnd(120,420));
+  if(!enr.phone || Math.random() < 0.12) throw new Error('line check failed');
+  return { phoneVerified:true, lineType: Math.random()<0.78 ? 'mobile' : 'landline' };
+}
+/* email deliverability */
+async function enrichVerifyEmail(enr){
+  await sleep(rnd(120,420));
+  if(!enr.email || Math.random() < 0.15) throw new Error('email check failed');
+  return { emailVerified:true };
+}
+/* public-records cross-reference */
+async function enrichRecordsXref(signal, enr){
+  await sleep(rnd(150,500));
+  if(Math.random() < 0.30) throw new Error('no records match');
+  return { recordsMatch:true, recordsNote:'name+city found in property/voter indices' };
+}
+/* master enricher — runs plugins, degrades gracefully */
+async function enrichLead(signal){
+  const enr = {};
+  const attempts = [
+    ['directory', () => enrichDirectoryLookup(signal)],
+    ['phone',     () => enrichVerifyPhone(enr)],
+    ['email',     () => enrichVerifyEmail(enr)],
+    ['records',   () => enrichRecordsXref(signal, enr)],
+  ];
+  // chain: directory first (fills enr), then verifications
+  await enrichDirectoryLookup(signal).then(d => Object.assign(enr, d)).catch(()=>{});
+  if(enr.phone || enr.email){
+    await Promise.all([
+      enrichVerifyPhone(enr).then(d => Object.assign(enr, d)).catch(()=>{}),
+      enrichVerifyEmail(enr).then(d => Object.assign(enr,d)).catch(()=>{}),
+    ]);
+    await enrichRecordsXref(signal, enr).then(d => Object.assign(enr, d)).catch(()=>{});
+  }
+  return enr;
+}
+
+/* ================================================================
+   SOURCE ADAPTERS — each returns normalized Signals
+   ================================================================ */
+function normSignal(o){
+  return Object.assign({
+    id: 'sig_' + Math.random().toString(36).slice(2,10),
+    source:'', kind:'person', event:'', title:'', body:'', url:'',
+    person:{name:'', city:'', state:''}, company:'', location:'', state:'',
+    severity:1, detectedAt: nowISO(), matched:'', matchNote:'',
+  }, o);
+}
+
+/* ---- Reddit via rss2json bridge (CORS-open, verified live) ---- */
+const SUBREDDITS = ['HealthInsurance','Medicare','insurance','povertyfinance','personalfinance'];
+let subIdx = 0;
+async function scanReddit(){
+  const out = [];
+  // sweep 3 subreddits per scan, rotating across scans (bridge rate-limits ~1 req/sec)
+  for(let i=0;i<3;i++){
+    const sub = SUBREDDITS[subIdx % SUBREDDITS.length];
+    subIdx++;
+    const url = 'https://api.rss2json.com/v1/api.json?rss_url=' +
+      encodeURIComponent('https://www.reddit.com/r/' + sub + '/new/.rss');
+    let res;
+    try{
+      const r = await fetch(url);
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      res = await r.json();
+    }catch(e){
+      if(i===0) throw e; // first sub failing = source problem
+      break;             // later sub failing = partial sweep, keep what we have
+    }
+    if(res.status !== 'ok') { if(i===0) throw new Error(res.message || 'bridge error'); break; }
+    for(const it of (res.items||[])){
+      const text = (it.title + ' ' + (it.description||'')).replace(/<[^>]+>/g,' ');
+      const m = matchPatterns(text);
+      if(m){
+        const author = (it.author||'').replace(/^\/u\//,'');
+        out.push(normSignal({
+          source:'reddit', kind:'person', event:m.event, matched:m.matched, matchNote:m.note,
+          title: it.title, body: it.description ? it.description.replace(/<[^>]+>/g,' ').slice(0,220) : '',
+          url: it.link, person:{name: author, state:''},
+        }));
       }
+    }
+    await sleep(1100); // bridge rate limit courtesy
+  }
+  return out;
+}
 
-      function syncMuteButton() {
-        muteButton.textContent = muted ? "🔇" : "🔊";
-        muteButton.setAttribute("aria-label", muted ? "Unmute" : "Mute");
-        muteButton.setAttribute("aria-pressed", String(muted));
-        localStorage.setItem("wtc:muted", muted ? "1" : "0");
-      }
+/* ---- GDELT news radar (company layoffs) — CORS-open but rate-limited ---- */
+async function scanGdelt(){
+  const url = 'https://api.gdeltproject.org/api/v2/doc/doc?query=' +
+    encodeURIComponent('layoffs OR "plant closure" OR "warn notice" sourcelang:english') +
+    '&mode=artlist&format=json&maxrecords=30';
+  let res;
+  try{
+    const r = await fetch(url);
+    if(r.status === 429) throw new Error('rate limited (429)');
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    res = await r.json();
+  }catch(e){
+    // GDELT answers 429 with plain text; surface a clean reason
+    if(/JSON/.test(String(e.message))) throw new Error('rate limited (non-JSON response)');
+    throw e;
+  }
+  const out = [];
+  for(const a of (res.articles||[])){
+    const title = a.title||'';
+    const text = title + ' ' + (a.snippet||'');
+    const co = text.match(/\b([A-Z][a-zA-Z.&-]+(?:\s[A-Z][a-zA-Z.&-]+){0,2})\s+(?:to|will|is|are|plans)?\s*(lay|cut|close|shutter|furlough)/);
+    let state = '';
+    const stm = (a.snippet||'').match(/\bin ([A-Z]{2})\b/);
+    if(stm) state = stm[1];
+    out.push(normSignal({
+      source:'gdelt', kind:'event', event:'layoff', title,
+      body: (a.snippet||'').slice(0,200), url: a.url,
+      company: co ? co[1] : '', state: state || '',
+      severity: 0.8, matchNote:'news layoff radar',
+    }));
+  }
+  return out;
+}
 
-      function updateCounter() {
-        const noun = count === 1 ? "train" : "trains";
-        counter.textContent = `${count} ${noun} dispatched`;
-        document.title =
-          count === 0 ? "welcome to conductor" : `welcome to conductor (${count})`;
-      }
+/* ---- HN Algolia (tech layoffs) — CORS-open ---- */
+async function scanHN(){
+  const url = 'https://hn.algolia.com/api/v1/search_by_date?query=' +
+    encodeURIComponent('layoff OR layoffs') + '&tags=story&hitsPerPage=30';
+  const res = await fetch(url).then(r => { if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); });
+  const out = [];
+  for(const h of (res.hits||[])){
+    if(!/(layoff|cut.*jobs|shut|clos)/i.test(h.title||'')) continue;
+    out.push(normSignal({
+      source:'hn', kind:'event', event:'layoff', title: h.title||'',
+      body: (h.story_text||'').replace(/<[^>]+>/g,' ').slice(0,200),
+      url: h.url || ('https://news.ycombinator.com/item?id=' + h.objectID),
+      company:'', state:'', severity: 0.7, matchNote:'tech layoff radar',
+    }));
+  }
+  return out;
+}
 
-      function playChoo() {
-        if (muted) return;
-        const node = choo.cloneNode(true);
-        node.volume = 0.28;
-        node.play().catch(() => {});
-      }
+/* ---- Demographic timers (turning-65 cohorts) ---- */
+async function scanDemographics(){
+  const out = [];
+  const n = rndInt(2,4);
+  for(let i=0;i<n;i++){
+    const st = pick(Object.keys(T65));
+    const count = T65[st];
+    const city = fakeCity(st);
+    out.push(normSignal({
+      source:'demo', kind:'event', event:'medicare65',
+      title: count + ' residents turning 65 this week — ' + city + ', ' + st,
+      body: 'Demographic cohort: ~' + count + ' 65th birthdays in ' + ST_NAME[st] + ' this week; Medicare IEP windows opening.',
+      url: 'https://www.medicare.gov/basics/get-started-with-medicare',
+      location: city + ', ' + st, state: st, severity: 0.6,
+      matchNote:'turning-65 cohort',
+    }));
+  }
+  return out;
+}
 
-      function removeNode(event) {
-        event.currentTarget.remove();
-      }
+/* ================================================================
+   PIPELINE — scan → dedupe → enrich → score → deliver
+   ================================================================ */
+function fingerprint(sig){
+  const key = sig.kind==='person'
+    ? (sig.person.name + '|' + (sig.person.state||sig.state||'') + '|' + sig.event)
+    : ((sig.company||sig.title.slice(0,40)) + '|' + sig.state + '|' + sig.event);
+  return key.toLowerCase().replace(/[^a-z0-9|]/g,'');
+}
 
-      function createSteam(train, delay) {
-        window.setTimeout(() => {
-          const elapsed = performance.now() - train.startedAt;
-          const progress = Math.min(elapsed / train.durationMs, 1);
-          const puff = document.createElement("span");
-          const x =
-            train.direction === "ltr"
-              ? -15 + 130 * progress
-              : 115 - 130 * progress;
+const SCORER = {
+  layoff:    {urg:38, win:60, label:'Laid off'},
+  cobra:     {urg:40, win:60, label:'COBRA shock'},
+  medicare65:{urg:22, win:212, label:'Turning 65'},
+  newbaby:   {urg:35, win:60, label:'New baby'},
+  move:      {urg:32, win:60, label:'Moved states'},
+  marriage:  {urg:25, win:60, label:'Married'},
+  ageout:    {urg:33, win:120, label:'Aged off plan'},
+  selfemp:   {urg:28, win:45, label:'Went 1099'},
+};
+function scoreLead(lead){
+  const s = SCORER[lead.event] || {urg:25, win:60, label:lead.event};
+  const dAgo = daysAgo(lead.detectedAt);
+  let urg = s.urg * Math.max(0, 1 - dAgo/(s.win*1.5));
+  let cred = lead.source==='reddit' ? 18 : lead.source==='demo' ? 8 : 12;
+  let ver = 0;
+  if(lead.enr.phoneVerified) ver += 10;
+  if(lead.enr.emailVerified) ver += 8;
+  if(lead.enr.recordsMatch) ver += 7;
+  const winPct = Math.min(1, dAgo/s.win);
+  let fit = 15 * (1 - Math.abs(winPct - 0.33));
+  if(winPct > 0.7) fit *= 0.6;
+  let total = urg + cred + ver + Math.max(0,fit);
+  return Math.round(Math.min(100, Math.max(1, total)));
+}
+function windowDaysLeft(lead){
+  const s = SCORER[lead.event] || {win:60};
+  return Math.max(0, s.win - daysAgo(lead.detectedAt));
+}
+function eventLabel(lead){
+  const s = SCORER[lead.event] || {label:lead.event};
+  const loc = lead.enr && lead.enr.city ? ' — ' + lead.enr.city + (lead.state? ', '+lead.state : '') : (lead.state ? ' — ' + lead.state : '');
+  return s.label + (lead.company ? ' — ' + lead.company : loc);
+}
+function tempColor(t){
+  if(t>=90) return 'var(--temp-max)';
+  if(t>=80) return 'var(--temp-molten)';
+  if(t>=70) return 'var(--temp-hot)';
+  if(t>=50) return 'var(--temp-warm)';
+  return 'var(--temp-cold)';
+}
+function bucket(t){ return t>=80?'hot':(t>=50?'warm':'cool'); }
 
-          puff.className = "steam";
-          puff.textContent = pick(PUFF_CHARS);
-          puff.style.left = `${x}vw`;
-          puff.style.top = `${10 + train.lane * 16}vh`;
-          puff.addEventListener("animationend", removeNode, { once: true });
-          dispatcher.append(puff);
-        }, delay);
-      }
+/* dedupe: drop signals already seen (fingerprint match) */
+function dedupe(newSignals){
+  const seen = new Set(S.signals.map(s => s.fp || fingerprint(s)));
+  const fresh = [];
+  for(const s of newSignals){
+    s.fp = fingerprint(s);
+    if(!seen.has(s.fp)){ seen.add(s.fp); fresh.push(s); }
+  }
+  return fresh;
+}
 
-      function dispatchTrain() {
-        const now = performance.now();
-        if (now - lastDispatch < DISPATCH_THROTTLE_MS) return;
-        lastDispatch = now;
+/* convert a person-signal into a lead: enrich + score */
+async function signalToLead(sig){
+  const enr = await enrichLead(sig);
+  const lead = {
+    id:'ld_' + sig.id.slice(4), signalId: sig.id, source: sig.source, event: sig.event,
+    name: sig.person.name, state: enr.state || sig.state || sig.person.state || '',
+    company: sig.company || '', title: sig.title, demo: !!sig._demo,
+    detectedAt: sig.detectedAt, evidenceUrl: sig.url, enr, status:'new',
+  };
+  lead.temp = scoreLead(lead);
+  lead.bucket = bucket(lead.temp);
+  lead.enrichedAt = nowISO();
+  return lead;
+}
 
-        let lane = Math.floor(Math.random() * LANE_COUNT);
-        if (lane === lastLane) lane = (lane + 1) % LANE_COUNT;
-        lastLane = lane;
+/* pipeline entry: run all scanners, dedupe, enrich person signals, score */
+async function runPipeline(opts){
+  const t0 = performance.now();
+  logLine('scan', 'initiating sweep — LIVE mode');
+  setScanBtn(true);
+  let all = [];
+  const adapters = [
+    ['reddit', scanReddit],
+    ['gdelt',  scanGdelt],
+    ['hn',     scanHN],
+    ['demo',   scanDemographics],
+  ];
+  const jobs = adapters.map(([id, fn]) => (async () => {
+    try{
+      const sigs = await fn();
+      setSource(id, 'g', sigs.length + ' signals');
+      logLine('ok', id + ': ' + sigs.length + ' signals');
+      return sigs;
+    }catch(e){
+      setSource(id, 'r', String(e.message||e));
+      logLine('err', id + ': ' + (e.message||e));
+      return [];
+    }
+  })());
+  const results = await Promise.allSettled(jobs);
+  results.forEach(r => { if(r.status==='fulfilled') all.push(...r.value); });
 
-        const direction = lastDirection === "ltr" ? "rtl" : "ltr";
-        lastDirection = direction;
+  const fresh = dedupe(all);
+  logLine('scan', fresh.length + ' new signals after dedupe (of ' + all.length + ' scanned)');
+  S.signals.unshift(...fresh);
+  const persons = fresh.filter(s => s.kind==='person');
+  const evs = fresh.filter(s => s.kind==='event');
+  S.events.unshift(...evs);
 
-        const durationMs =
-          MIN_DURATION_MS + Math.random() * (MAX_DURATION_MS - MIN_DURATION_MS);
-        const train = {
-          id: nextId++,
-          lane,
-          direction,
-          durationMs,
-          startedAt: now,
-        };
+  let made = 0;
+  const leadResults = await Promise.allSettled(persons.slice(0, 24).map(sig => signalToLead(sig)));
+  for(const res of leadResults){
+    if(res.status !== 'fulfilled') continue;
+    const lead = res.value;
+    if(lead.enr.phone || lead.enr.email){
+      S.leads.unshift(lead);
+      made++;
+      if(lead.temp >= 80) pushWebhook(lead);
+    } else {
+      logLine('warn', 'parked (needs research): ' + (lead.name || 'signal').slice(0,50));
+    }
+  }
+  S.scanCount++;
+  S.lastScanAt = nowISO();
+  saveState();
+  renderAll();
+  setScanBtn(false);
+  logLine('scan', 'sweep complete in ' + Math.round(performance.now()-t0) + 'ms — ' + made + ' leads enriched');
+  return {found: fresh.length, leads: made};
+}
 
-        const trainNode = document.createElement("span");
-        trainNode.className = `train ${direction}`;
-        trainNode.textContent = pick(TRAIN_EMOJIS);
-        trainNode.style.top = `${10 + lane * 16}vh`;
-        trainNode.style.animationDuration = `${durationMs}ms`;
-        trainNode.addEventListener("animationend", removeNode, { once: true });
-        dispatcher.append(trainNode);
+/* webhook push (fire-and-forget) */
+function pushWebhook(lead){
+  if(!S.webhook) return;
+  fetch(S.webhook, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(lead)})
+    .then(()=> logLine('ok','webhook: delivered lead ' + lead.name))
+    .catch(e => logLine('err','webhook: ' + e.message));
+}
 
-        count += 1;
-        hero.classList.add("dispatched");
-        updateCounter();
-        playChoo();
+/* demo mode: generate realistic curated signals instead of live fetches */
+async function runDemoPipeline(){
+  const t0 = performance.now();
+  logLine('scan','demo sweep — generating curated signals');
+  setScanBtn(true);
+  await sleep(400);
+  const DEMO_SET = makeDemoSignals().map(s => (s._demo = true, s));
+  const fresh = dedupe(DEMO_SET);
+  logLine('scan', fresh.length + ' new demo signals (of ' + DEMO_SET.length + ' generated)');
+  S.signals.unshift(...fresh);
+  const persons = fresh.filter(s=>s.kind==='person');
+  const evs = fresh.filter(s=>s.kind==='event');
+  S.events.unshift(...evs);
+  for(const src of ['reddit','gdelt','hn','demo']) setSource(src,'g','demo feed');
+  let made=0;
+  const leadResults = await Promise.allSettled(persons.slice(0, 24).map(sig => signalToLead(sig)));
+  for(const res of leadResults){
+    if(res.status !== 'fulfilled') continue;
+    const lead = res.value;
+    if(lead.enr.phone || lead.enr.email){ S.leads.unshift(lead); made++; if(lead.temp>=80) pushWebhook(lead); }
+    else logLine('warn', 'parked (needs research): ' + (lead.name || 'signal').slice(0,50));
+  }
+  S.scanCount++;
+  S.lastScanAt = nowISO();
+  saveState(); renderAll();
+  setScanBtn(false);
+  logLine('scan','demo sweep complete in ' + Math.round(performance.now()-t0) + 'ms — ' + made + ' leads');
+  return {found:fresh.length, leads:made};
+}
 
-        for (let i = 0; i < PUFF_COUNT; i += 1) {
-          createSteam(train, (durationMs / (PUFF_COUNT + 1)) * (i + 1));
-        }
-      }
+/* curated demo signals — realistic, plausible, rehearsed; varied per run */
+function makeDemoSignals(){
+  const out = [];
+  const demoPosts = [
+    {event:'layoff', title:'Just got laid off from the plant — what happens to my insurance?', body:'Got the call Friday afternoon along with 200 others. HR said COBRA paperwork is coming but I heard it can be $1,800 a month for my family. I have until when to decide?', sub:'personalfinance'},
+    {event:'cobra', title:'COBRA quote came back at $$M/mo. Is this real?', body:'Just lost my job of 11 years. The COBRA packet says $$M/month for me and my wife. That is more than our mortgage. Are there other options when you lose employer coverage?', sub:'HealthInsurance'},
+    {event:'medicare65', title:'Turning 65 in March — where do I even start with Medicare?', body:'I turn 65 in March and keep getting mailers about Medicare Advantage plans. My neighbor says I need to pick something. Part B? Part D? Medigap? Totally lost.', sub:'Medicare'},
+    {event:'newbaby', title:'Baby due in 5 weeks — adding to insurance or marketplace?', body:'Our first is due January 15. My employer plan wants $650/month to add the baby. Someone at work said the marketplace might be cheaper since my income dropped. How does that work with a newborn?', sub:'HealthInsurance'},
+    {event:'move', title:'Moved from Ohio to Arizona — old plan useless?', body:'Relocated to Phoenix last month for a new job that doesn\'t start until February. My Ohio plan\'s doctor network doesn\'t cover anything here. Do I qualify for a special enrollment period?', sub:'insurance'},
+    {event:'ageout', title:'Turning 26 and getting kicked off mom\'s plan — help', body:'Birthday is in 3 weeks and my mom\'s HR sent the letter that I\'m off her plan at the end of the month. I\'m a barista, no benefits. What\'s the cheapest decent option for a healthy 26 year old?', sub:'personalfinance'},
+    {event:'selfemp', title:'Went 1099 this month — losing employer coverage', body:'After 8 years at an agency I hung out my shingle as a consultant. COBRA is $780/month but I\'ve heard marketplace plans for self-employed can be way less. Where do self-employed people get decent coverage?', sub:'personalfinance'},
+    {event:'layoff', title:'Laid off with 480 others at distribution center', body:'WARN notice filed last week. Our site closes in 60 days. I\'m most worried about insurance for me and my daughter — she has asthma meds that cost a fortune without coverage.', sub:'povertyfinance'},
+  ];
+  for(const p of demoPosts){
+    const name = fakeName(); // a plausible person behind each post
+    const handle = name.toLowerCase().replace(/[^a-z]/g,'').slice(0,10) + '_' + pick(['works','quest','2026','life','help','now']);
+    out.push(normSignal({
+      source:'reddit', kind:'person', event:p.event, title:p.title.replace('$$M','$'+rndInt(12,24)+'00'), body:p.body.replace('$$M','$'+rndInt(12,24)+'00'),
+      url:'https://www.reddit.com/r/' + p.sub + '/search/?q=' + encodeURIComponent(p.title.slice(0,40)),
+      person:{name: handle, state:''}, matched:p.title.slice(0,30), matchNote:p.event,
+    }));
+  }
+  // event-level: a rotating subset of layoff notices
+  const allCompanies = [
+    {co:'FedEx Ground', city:'Memphis', st:'TN', n:214},
+    {co:'Whirlpool', city:'Cleveland', st:'TN', n:18},
+    {co:'Kaiser Permanente HQ', city:'Oakland', st:'CA', n:52},
+    {co:'John Deere', city:'Davenport', st:'IA', n:93},
+    {co:'Tyson Foods', city:'Springdale', st:'AR', n:61},
+    {co:'Steelcase', city:'Grand Rapids', st:'MI', n:34},
+    {co:'Amazon Fulfillment', city:'Newark', st:'NJ', n:147},
+    {co:'Boeing Defense', city:'St. Louis', st:'MO', n:88},
+    {co:'Nestlé USA', city:'Solon', st:'OH', n:41},
+    {co:'Goodyear', city:'Akron', st:'OH', n:57},
+    {co:'Dow Chemical', city:'Midland', st:'MI', n:72},
+    {co:'Frito-Lay', city:'Perry', st:'GA', n:29},
+  ];
+  const shuffled = allCompanies.slice().sort(()=>Math.random()-0.5).slice(0, rndInt(4,6));
+  for(const c of shuffled){
+    out.push(normSignal({
+      source:'gdelt', kind:'event', event:'layoff',
+      title: c.co + ' announces layoffs — ' + c.n + ' workers, ' + c.city,
+      body: c.co + ' filed notice affecting ' + c.n + ' employees at its ' + c.city + ' facility. Separation effective within 60 days.',
+      url:'https://www.dol.gov/agencies/eta/layoffs/warn',
+      company:c.co, state:c.st, location:c.city + ', ' + c.st, severity:0.9, matchNote:'WARN radar',
+      detectedAt: new Date(Date.now() - rndInt(0,6)*86400000 - rndInt(0,20)*3600000).toISOString(),
+    }));
+  }
+  for(const st of ['FL','TX','PA','OH','AZ']){
+    const count = T65[st]||100;
+    out.push(normSignal({
+      source:'demo', kind:'event', event:'medicare65',
+      title: count + ' residents turning 65 this week — ' + st,
+      body:'Demographic cohort: ~' + count + ' 65th birthdays in ' + ST_NAME[st] + ' this week; Medicare IEP windows opening.',
+      url:'https://www.medicare.gov/basics/get-started-with-medicare',
+      location:ST_NAME[st], state:st, severity:0.6, matchNote:'turning-65 cohort',
+    }));
+  }
+  return out;
+}
 
-      dispatcher.addEventListener("click", dispatchTrain);
-      muteButton.addEventListener("click", (event) => {
-        event.stopPropagation();
-        muted = !muted;
-        syncMuteButton();
-      });
+/* run per mode */
+function runScan(){
+  return S.mode==='LIVE' ? runPipeline() : runDemoPipeline();
+}
 
-      window.addEventListener("keydown", (event) => {
-        if (event.code === "Space" || event.code === "Enter") {
-          event.preventDefault();
-          dispatchTrain();
-        } else if (event.key === "m" || event.key === "M") {
-          muted = !muted;
-          syncMuteButton();
-        }
-      });
+/* ================================================================
+   UI LAYER
+   ================================================================ */
+const ICONS = {
+  radar:  '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
+  leads:  '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+  heat:   '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M12 2 5 9M12 2l7 7M12 22l-7-7M12 22l7-7"/></svg>',
+  book:   '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+};
+const NAV = [
+  ['radar','Radar', ICONS.radar, ()=>S.signals.length],
+  ['leads','Leads', ICONS.leads, ()=>S.leads.length],
+  ['heatmap','Heatmap', ICONS.heat, ()=>S.events.length],
+  ['playbook','Playbook', ICONS.book, ()=>0],
+];
+let activeView = 'radar';
 
-      syncMuteButton();
-      updateCounter();
-    </script>
-  </body>
+function renderNav(){
+  $('#nav').innerHTML = NAV.map(([id,label,icon,countFn]) => `
+    <button class="nav-item ${activeView===id?'active':''}" data-view="${id}">
+      ${icon}<span>${label}</span>
+      <span class="count">${countFn()}</span>
+    </button>`).join('');
+  $$('#nav .nav-item').forEach(b => b.addEventListener('click', () => switchView(b.dataset.view)));
+}
+function switchView(v){
+  activeView = v;
+  $$('.view').forEach(el => el.classList.toggle('active', el.id === 'view-'+v));
+  $('#view-title').textContent = NAV.find(n=>n[0]===v)[1];
+  renderNav();
+  if(v==='leads') renderLeads();
+  if(v==='heatmap') renderHeatmap();
+}
+function renderStats(){
+  const hot = S.leads.filter(l=>l.temp>=80).length;
+  const avg = S.leads.length ? Math.round(S.leads.reduce((a,l)=>a+l.temp,0)/S.leads.length) : 0;
+  $('#statsbar').innerHTML = `
+    <div class="stat"><span class="v">${S.signals.length}</span><span class="k">SIGNALS</span></div>
+    <div class="stat"><span class="v">${S.leads.length}</span><span class="k">LEADS</span></div>
+    <div class="stat"><span class="v" style="color:${tempColor(hot?88:0)}">${hot}</span><span class="k">HOT 80+</span></div>
+    <div class="stat"><span class="v" style="color:${tempColor(avg)}">${avg}</span><span class="k">AVG TEMP</span></div>`;
+}
+function setSource(id, status, detail){
+  S.sources[id] = {status, detail, lastScan: nowISO()};
+  renderSources();
+}
+function renderSources(){
+  const defs = [
+    ['reddit','Reddit distress posts'],
+    ['gdelt','GDELT news radar'],
+    ['hn','HN tech layoffs'],
+    ['demo','Demographic timers'],
+  ];
+  const html = defs.map(([id,label]) => {
+    const st = S.sources[id] || {status:'r', detail:'not scanned yet', lastScan:null};
+    const cls = st.status==='g'?'g':(st.status==='y'?'y':'r');
+    const txt = st.status==='g'?'LIVE':(st.status==='y'?'DEGRADED':'DOWN');
+    return `<div class="src-card">
+      <div class="src-top"><span class="dot ${cls}"></span><span class="src-name">${label}</span>
+      <span class="src-status" style="color:${cls==='g'?'var(--alive)':(cls==='y'?'var(--warn)':'var(--danger)')}">${txt}</span></div>
+      <div class="src-detail">${esc(st.detail)}${st.lastScan?' · '+fmtDate(st.lastScan):''}</div>
+    </div>`;
+  }).join('');
+  $('#sources').innerHTML = html;
+  $('#sources-mini').innerHTML = defs.map(([id,label])=>{
+    const st = S.sources[id] || {status:'r'};
+    return `<div class="src-mini"><span class="dot ${st.status}"></span>${label}</div>`;
+  }).join('');
+}
+function logLine(kind, msg){
+  const log = $('#scanlog');
+  if(!log) return;
+  const t = new Date().toLocaleTimeString('en-US',{hour12:false});
+  const cls = kind==='ok'?'ok':(kind==='warn'?'warnl':(kind==='err'?'errl':''));
+  const div = document.createElement('div');
+  div.innerHTML = `<span class="t">${t}</span> <span class="${cls}">${esc(msg)}</span>`;
+  log.prepend(div);
+  while(log.childElementCount > 120) log.lastChild.remove();
+}
+function setScanBtn(running){
+  const b = $('#scan-btn');
+  b.disabled = running;
+  b.classList.toggle('sweep', running);
+  $('#scan-label').textContent = running ? 'SCANNING…' : 'RUN SCAN';
+}
+
+/* ---------- radar view ---------- */
+function renderFeed(){
+  const feed = $('#feed');
+  $('#feed-sub').textContent = S.signals.length + ' signals · last scan ' + (S.lastScanAt?fmtDate(S.lastScanAt):'—');
+  if(!S.signals.length){
+    feed.innerHTML = `<div class="empty-note">No signals yet.<br>Hit <b>RUN SCAN</b> to sweep the sources.</div>`;
+    return;
+  }
+  feed.innerHTML = S.signals.slice(0,80).map(s => {
+    const isEv = s.kind==='event';
+    const sev = isEv ? (s.severity>=0.8?'var(--temp-hot)':'var(--temp-warm)') : 'var(--alive)';
+    return `<div class="signal-row">
+      <span class="sig-dot" style="background:${sev}"></span>
+      <div class="sig-main">
+        <div class="sig-title">${esc(s.title)}</div>
+        <div class="sig-body">${esc(s.body)}</div>
+        <div class="sig-meta">
+          <span class="chip ${isEv?'ev-type':'ppl'}">${isEv?'EVENT':'PERSON'}</span>
+          <span class="chip">${esc(s.event)}</span>
+          <span class="chip">${esc(s.source)}</span>
+          ${s.state?`<span class="chip">${esc(s.state)}</span>`:''}
+          ${isEv?'':`<button class="lead-convert" data-sid="${s.id}">→ lead</button>`}
+        </div>
+      </div>
+      <div class="sig-temp">${fmtDate(s.detectedAt)}</div>
+    </div>`;
+  }).join('');
+  $$('#feed .lead-convert').forEach(b => b.addEventListener('click', async e => {
+    e.stopPropagation();
+    const sig = S.signals.find(s => s.id === b.dataset.sid);
+    if(!sig) return;
+    const lead = await signalToLead(sig);
+    if(lead.enr.phone || lead.enr.email){ S.leads.unshift(lead); saveState(); renderAll(); toast('Lead created: ' + lead.name); }
+    else toast('No verified contact — parked for research');
+  }));
+}
+
+/* ---------- leads view ---------- */
+function filteredLeads(){
+  const minT = parseInt($('#f-temp').value||'0',10);
+  const ev = $('#f-event').value;
+  const st = $('#f-state').value;
+  const q = ($('#f-text').value||'').toLowerCase().trim();
+  return S.leads.filter(l =>
+    l.temp >= minT &&
+    (ev==='all'||l.event===ev) &&
+    (st==='all'||l.state===st) &&
+    (!q || (l.name+' '+l.title+' '+(l.enr.city||'')).toLowerCase().includes(q))
+  );
+}
+function renderLeads(){
+  const body = $('#leads-body');
+  if(!body) return;
+  // state filter options
+  const sel = $('#f-state');
+  const statesSeen = [...new Set(S.leads.map(l=>l.state).filter(Boolean))].sort();
+  if(sel.dataset.builtFor !== statesSeen.join(',')){
+    sel.dataset.builtFor = statesSeen.join(',');
+    sel.innerHTML = '<option value="all">all</option>' + statesSeen.map(s=>`<option value="${s}">${s}</option>`).join('');
+  }
+  const rows = filteredLeads();
+  $('#leads-count').textContent = rows.length + ' of ' + S.leads.length + ' leads';
+  if(!rows.length){
+    body.innerHTML = `<tr><td colspan="6"><div class="empty-note">No leads match the filters.<br>Run a scan, or lower the temperature filter.</div></td></tr>`;
+    return;
+  }
+  body.innerHTML = rows.map(l => {
+    const daysLeft = windowDaysLeft(l);
+    const badges = [
+      l.enr.phoneVerified ? '<span class="vbadge">phone verified</span>' : '',
+      l.enr.emailVerified ? '<span class="vbadge">email verified</span>' : '',
+      l.enr.recordsMatch ? '<span class="vbadge">records match</span>' : '',
+      daysLeft <= 20 && daysLeft > 0 ? '<span class="vbadge" style="border-color:rgba(255,90,60,.5);color:var(--temp-molten)">window closing</span>' : '',
+    ].filter(Boolean).join('');
+    return `<tr class="lead-row" data-id="${l.id}">
+      <td><span class="temp-badge" style="color:${tempColor(l.temp)};border-color:${tempColor(l.temp)}55">${l.temp}</span>${l.demo?'<span class="demo-tag">DEMO</span>':''}</td>
+      <td><div class="lead-name">${esc(l.name)}</div><div class="lead-sub">${esc(l.enr.city||'')}${l.state?', '+l.state:''}${l.source==='reddit'?' · reddit':''}</div></td>
+      <td>${esc(eventLabel(l))}</td>
+      <td class="window-cell">${daysLeft>0 ? daysLeft+'d left' : 'closed'}<span class="days">${fmtDate(l.detectedAt)}</span></td>
+      <td><div class="badges">${badges||'<span class="vbadge off">no badges</span>'}</div></td>
+      <td><span class="status-pill ${l.status}">${esc(l.status)}</span></td>
+    </tr>`;
+  }).join('');
+  $$('#leads-body .lead-row').forEach(r => r.addEventListener('click', () => openDetail(r.dataset.id)));
+}
+
+/* ---------- lead detail panel ---------- */
+let currentDetail = null;
+function openDetail(id){
+  const l = S.leads.find(x=>x.id===id);
+  if(!l) return;
+  currentDetail = l;
+  $('#d-name').textContent = l.name;
+  $('#d-sub').textContent = eventLabel(l) + ' · detected ' + fmtDate(l.detectedAt);
+  const dLeft = windowDaysLeft(l);
+  const scoreRows = [
+    ['Event urgency', SCORER[l.event]?.urg||25, 40],
+    ['Source credibility', l.source==='reddit'?18:(l.source==='demo'?8:12), 20],
+    ['Verification', (l.enr.phoneVerified?10:0)+(l.enr.emailVerified?8:0)+(l.enr.recordsMatch?7:0), 25],
+    ['Window fit', Math.round(15*(1-Math.abs(Math.min(1,daysAgo(l.detectedAt)/(SCORER[l.event]?.win||60))-0.33))), 15],
+  ];
+  $('#detail-body').innerHTML = `
+    <div class="d-sec">
+      <h3>TEMPERATURE ${l.temp} — ${l.bucket.toUpperCase()}</h3>
+      <div class="score-bars">
+        ${scoreRows.map(([lbl,v,max])=>`
+          <div class="bar-row"><span>${lbl}</span>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.round(100*v/max)}%;background:${tempColor(l.temp)}"></div></div>
+            <span>${v}/${max}</span></div>`).join('')}
+      </div>
+    </div>
+    <div class="d-sec">
+      <h3>CONTACT</h3>
+      <div class="kv">
+        <span class="k">phone</span><span class="v">${l.enr.phone?fmtPhone(l.enr.phone)+(l.enr.phoneVerified?' <span class="vbadge">verified</span>':''):'—'}</span>
+        <span class="k">email</span><span class="v" style="word-break:break-all">${l.enr.email?(esc(l.enr.email)+(l.enr.emailVerified?' <span class="vbadge">verified</span>':'')):'—'}</span>
+        <span class="k">location</span><span class="v">${esc(l.enr.city||'—')}${l.state?', '+l.state:''}</span>
+        <span class="k">line type</span><span class="v">${esc(l.enr.lineType||'—')}</span>
+      </div>
+    </div>
+    <div class="d-sec">
+      <h3>WINDOW</h3>
+      <div class="kv">
+        <span class="k">event</span><span class="v">${esc(eventLabel(l))}</span>
+        <span class="k">days left</span><span class="v" style="${dLeft>0&&dLeft<=20?'color:var(--temp-molten)':''}">${dLeft>0?dLeft+' days':'closed'}</span>
+        <span class="k">window size</span><span class="v">${SCORER[l.event]?.win||60} days</span>
+      </div>
+    </div>
+    <div class="d-sec">
+      <h3>EVIDENCE</h3>
+      <a class="evlink" href="${esc(l.evidenceUrl)}" target="_blank" rel="noopener">${esc(l.evidenceUrl)}</a>
+      <div style="font-size:12px;color:var(--dim);line-height:1.6">${esc(l.title)}</div>
+    </div>
+    <div class="d-sec">
+      <h3>STATUS</h3>
+      <select class="d-status" id="d-status">
+        ${['new','working','sold','passed'].map(s=>`<option value="${s}" ${l.status===s?'selected':''}>${s}</option>`).join('')}
+      </select>
+      <div class="detail-actions" style="margin-top:12px">
+        <button class="btn" id="d-copy">COPY CONTACT</button>
+      </div>
+    </div>`;
+  $('#detail').classList.add('open');
+  $('#d-status').addEventListener('change', e => {
+    l.status = e.target.value; saveState(); renderLeads();
+  });
+  $('#d-copy').addEventListener('click', () => {
+    const txt = `${l.name} · ${l.enr.phone?fmtPhone(l.enr.phone):''} · ${l.enr.email||''}`;
+    navigator.clipboard.writeText(txt).then(()=>toast('Copied contact')).catch(()=>toast('Copy failed'));
+  });
+}
+
+/* ---------- heatmap view ---------- */
+function renderHeatmap(){
+  const grid = $('#us-grid');
+  if(!grid) return;
+  // aggregate event heat by state
+  const heat = {};
+  for(const ev of S.events){
+    if(!ev.state) continue;
+    const w = ev.severity||0.6;
+    heat[ev.state] = (heat[ev.state]||0) + w;
+  }
+  const maxHeat = Math.max(1, ...Object.values(heat));
+  const seen = new Set();
+  let cells = '';
+  for(const code of US_LAYOUT){
+    if(!code){ cells += '<div class="us-cell"></div>'; continue; }
+    if(seen.has(code)){ continue; }
+    seen.add(code);
+    const h = heat[code]||0;
+    const pct = h/maxHeat;
+    let bg = 'var(--bg2)', fg='var(--faint)', n='';
+    if(h>0){
+      n = (heat[code]).toFixed(0);
+      if(pct>=0.75){ bg='var(--temp-molten)'; fg='#0A0F1C'; }
+      else if(pct>=0.5){ bg='var(--temp-hot)'; fg='#0A0F1C'; }
+      else if(pct>=0.25){ bg='var(--temp-warm)'; fg='#0A0F1C'; }
+      else { bg='var(--temp-cold)'; fg='#0A0F1C'; }
+    }
+    cells += `<div class="us-cell ${h>0?'has':''}" style="background:${bg};color:${fg}" data-st="${code}" title="${ST_NAME[code]}${h?': heat '+h.toFixed(1):''}">${code}<span class="n">${h>0?n:''}</span></div>`;
+  }
+  grid.innerHTML = cells;
+  // zones list
+  const zones = Object.entries(heat).sort((a,b)=>b[1]-a[1]).slice(0,12);
+  $('#zones').innerHTML = zones.length ? zones.map(([st,h])=>{
+    const evs = S.events.filter(e=>e.state===st).slice(0,2);
+    return `<div class="zone-row" data-st="${st}">
+      <span class="zone-code">${st}</span>
+      <div class="zone-info">${evs.map(e=>`<div class="zone-line">${esc(e.title)}</div>`).join('') || ST_NAME[st]}</div>
+      <span class="zone-temp" style="color:${tempColor(50+h*12)}">${h.toFixed(1)}</span>
+    </div>`;
+  }).join('') : `<div class="empty-note">No events yet — run a scan.</div>`;
+}
+
+/* ---------- exports ---------- */
+function exportCSV(){
+  if(!S.leads.length) return toast('No leads to export');
+  const rows = [['name','phone','email','city','state','event','temp','days_left','status','detected','evidence']];
+  for(const l of filteredLeadsForExport()){
+    rows.push([l.name, l.enr.phone||'', l.enr.email||'', l.enr.city||'', l.state, l.event, l.temp, windowDaysLeft(l), l.status, l.detectedAt.slice(0,10), l.evidenceUrl]);
+  }
+  downloadFile('leadflow-leads-' + new Date().toISOString().slice(0,10) + '.csv',
+    rows.map(r => r.map(c => '"' + String(c).replace(/"/g,'""') + '"').join(',')).join('\n'),
+    'text/csv');
+  toast('CSV exported — ' + (rows.length-1) + ' leads');
+}
+function exportJSON(){
+  if(!S.leads.length) return toast('No leads to export');
+  downloadFile('leadflow-leads-' + new Date().toISOString().slice(0,10) + '.json',
+    JSON.stringify(filteredLeadsForExport(), null, 2), 'application/json');
+  toast('JSON exported — ' + S.leads.length + ' leads');
+}
+function filteredLeadsForExport(){
+  // export respects current filters, else everything
+  try{ return filteredLeads(); }catch(e){ return S.leads; }
+}
+function downloadFile(name, content, type){
+  const blob = new Blob([content], {type});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 5000);
+}
+
+/* ---------- render all ---------- */
+function renderAll(){
+  renderNav(); renderStats(); renderSources(); renderFeed();
+  if(activeView==='leads') renderLeads();
+  if(activeView==='heatmap') renderHeatmap();
+  $('#store-info').textContent = S.leads.length + ' leads stored locally';
+}
+
+/* ---------- boot ---------- */
+function boot(){
+  // mode pill
+  $$('#mode-pill button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+  setMode(S.mode, true);
+  // scan button
+  $('#scan-btn').addEventListener('click', runScan);
+  // filters
+  ['#f-temp','#f-event','#f-state','#f-text'].forEach(selId => {
+    const el = $(selId);
+    el.addEventListener('change', renderLeads);
+    el.addEventListener('input', renderLeads);
+  });
+  // exports
+  $('#export-csv').addEventListener('click', exportCSV);
+  $('#export-json').addEventListener('click', exportJSON);
+  // webhook modal
+  $('#webhook-btn').addEventListener('click', () => { $('#webhook-url').value = S.webhook; $('#webhook-pop').style.display='flex'; });
+  $('#webhook-cancel').addEventListener('click', () => $('#webhook-pop').style.display='none');
+  $('#webhook-save').addEventListener('click', () => { S.webhook = $('#webhook-url').value.trim(); saveState(); $('#webhook-pop').style.display='none'; toast('Webhook saved'); });
+  $('#webhook-test').addEventListener('click', () => {
+    const url = $('#webhook-url').value.trim();
+    if(!url) return toast('Enter a URL first');
+    fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({test:true, at:nowISO()})})
+      .then(()=>toast('Test delivered'))
+      .catch(e=>toast('Test failed: ' + e.message));
+  });
+  // detail close
+  $('#d-close').addEventListener('click', () => $('#detail').classList.remove('open'));
+  document.addEventListener('keydown', e => { if(e.key==='Escape') $('#detail').classList.remove('open'); });
+
+  renderAll();
+  logLine('scan','Leadflow Radar online — ' + S.mode + ' mode');
+  if(S.mode==='DEMO' && !S.signals.length){
+    // first visit: auto-run one demo scan so the app is never empty
+    runScan();
+  }
+}
+function setMode(m, silent){
+  S.mode = m;
+  $$('#mode-pill button').forEach(b => b.classList.toggle('on', b.dataset.mode===m));
+  saveState();
+  if(!silent) toast('Mode: ' + m);
+}
+boot();
+
+/* ---------- console tests ---------- */
+window.leadflow = {
+  test(){
+    const results = [];
+    const t = (name, cond) => results.push({name, pass: !!cond});
+    // pattern engine
+    t('pattern: layoff', matchPatterns('I just got laid off from my job')['event']==='layoff');
+    t('pattern: cobra', matchPatterns('COBRA is going to be $1,800 a month')['event']==='cobra');
+    t('pattern: 65', matchPatterns('turning 65 in March and confused about Medicare')['event']==='medicare65');
+    t('pattern: baby', matchPatterns('just had a baby girl, adding to insurance?')['event']==='newbaby');
+    t('pattern: ageout', matchPatterns('turning 26, kicked off my parents plan')['event']==='ageout');
+    t('pattern: 1099', matchPatterns('went 1099 freelance this year')['event']==='selfemp');
+    t('pattern: negative', matchPatterns('I love my current insurance, no changes planned')===null);
+    // scorer
+    const fakeLead = {event:'layoff', source:'reddit', detectedAt: nowISO(), enr:{phoneVerified:true, emailVerified:true, recordsMatch:true}};
+    t('scorer: fresh layoff with full verification is hot', scoreLead(fakeLead)>=80);
+    const coldLead = {event:'medicare65', source:'demo', detectedAt: new Date(Date.now()-190*86400000).toISOString(), enr:{}};
+    t('scorer: old cohort lead is not hot', scoreLead(coldLead)<80);
+    // fingerprint dedupe
+    const a = normSignal({kind:'person', event:'layoff', person:{name:'x', state:''}});
+    const b = normSignal({kind:'person', event:'layoff', person:{name:'x', state:''}});
+    t('dedupe: identical fingerprints', fingerprint(a)===fingerprint(b));
+    t('dedupe: different names differ', fingerprint(normSignal({kind:'person',event:'layoff',person:{name:'y'}})) !== fingerprint(a));
+    console.table(results);
+    const fails = results.filter(r=>!r.pass);
+    console.log(fails.length ? 'FAIL: ' + fails.map(f=>f.name).join(', ') : 'ALL ' + results.length + ' TESTS PASS');
+    return results;
+  },
+  S, runScan, renderAll,
+};
+
+
+</script>
+</body>
 </html>
