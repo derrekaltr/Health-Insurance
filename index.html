@@ -549,6 +549,10 @@ kbd{
     <div class="sources-mini">
       <div class="lbl">SOURCES</div>
       <div id="sources-mini"></div>
+      <div id="bot-mini" style="display:none;margin-top:10px">
+        <div class="lbl" style="margin-bottom:4px">AUTO-SCAN BOT</div>
+        <div class="src-mini"><span class="dot" id="bot-dot" style="background:var(--temp-warm);box-shadow:0 0 6px rgba(245,195,75,.45)"></span><span id="bot-text" style="font-size:11px;color:var(--dim)">checking…</span></div>
+      </div>
       <div id="rail-sync" style="display:none;margin-top:10px">
         <div class="lbl" style="margin-bottom:4px">TEAM SYNC</div>
         <div class="src-mini"><span class="dot" id="rail-sync-dot" style="background:var(--faint)"></span><span id="rail-sync-text" style="font-size:11px;color:var(--dim)">off</span></div>
@@ -924,6 +928,8 @@ const SYNC = {
     try{
       SYNC._busy = true;
       const remote = await this.read();
+      S._storeUpdatedAt = remote.updatedAt || null;   // bot freshness
+      if(window._updateBotIndicator) window._updateBotIndicator();
       const r = this.merge(remote);
       if(r.added || r.updated){ saveState(); renderAll(); }
       setSyncIndicator('on', r.added + ' new · ' + r.updated + ' updated from team');
@@ -1967,6 +1973,22 @@ function boot(){
     clearTimeout(window._hmRz);
     window._hmRz = setTimeout(() => { if(activeView==='heatmap') renderHeatmap(); }, 150);
   });
+
+  // auto-scan bot indicator: check the store's updatedAt vs now
+  function updateBotIndicator(){
+    const el = $('#bot-mini');
+    if(!el) return;
+    if(!(S.settings.sync.enabled && S.settings.sync.teamId)){ el.style.display='none'; return; }
+    el.style.display='block';
+    const since = S._storeUpdatedAt ? (Date.now() - new Date(S._storeUpdatedAt).getTime())/3600000 : null;
+    const dot = $('#bot-dot'), txt = $('#bot-text');
+    if(since === null){ txt.textContent = 'no data yet'; return; }
+    if(since <= 3){ dot.style.background='var(--mint)'; dot.style.boxShadow='0 0 6px rgba(182,242,229,.4)'; txt.textContent = 'scanned ' + (since < 1 ? '<1h ago' : Math.round(since) + 'h ago'); }
+    else if(since <= 8){ dot.style.background='var(--temp-warm)'; dot.style.boxShadow='0 0 6px rgba(245,195,75,.45)'; txt.textContent = 'stale — ' + Math.round(since) + 'h since scan'; }
+    else { dot.style.background='var(--danger)'; dot.style.boxShadow='0 0 6px rgba(255,90,90,.45)'; txt.textContent = 'bot down? ' + Math.round(since) + 'h since scan'; }
+  }
+  window._updateBotIndicator = updateBotIndicator;
+  setInterval(updateBotIndicator, 5*60*1000); // refresh indicator every 5 min
 
   renderAll();
   logLine('scan','Leadflow Radar online — ' + S.mode + ' mode');

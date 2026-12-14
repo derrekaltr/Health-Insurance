@@ -1,0 +1,23 @@
+name: Leadflow auto-scan
+
+on:
+  schedule:
+    - cron: "0 */2 * * *"   # every 2 hours
+  workflow_dispatch: {}      # manual run button
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run radar scan
+        env:
+          GIST_ID: ${{ secrets.LEADFLOW_GIST_ID }}
+          TEAM_TOKEN: ${{ secrets.LEADFLOW_TEAM_TOKEN }}
+        run: node bot/scan.js
