@@ -187,6 +187,16 @@ footer{
   color:var(--faint);letter-spacing:0.06em;line-height:1.8;
 }
 footer a{color:var(--dim)}
+
+/* ---------- print ---------- */
+@media print{
+  body::before{display:none}           /* grain overlay off in PDF */
+  .rise{animation:none}
+  section{break-inside:avoid-page}
+  .co{break-inside:avoid}
+  figure{break-inside:avoid}
+  ol.steps li{break-inside:avoid}
+}
 </style>
 </head>
 <body>
@@ -234,7 +244,7 @@ footer a{color:var(--dim)}
   <h2>Radar — the live signal feed</h2>
   <p class="lede-p">This is where leads are <strong>born</strong>. Every scan pulls signals from four sources; the feed shows them newest-first. Two kinds: <strong>PERSON</strong> (an individual raising their hand — the actual lead) and <strong>EVENT</strong> (a company layoff or a turning-65 cohort — targeting intelligence).</p>
   <figure>
-    <img src="radar.png" alt="Radar view with numbered callouts">
+    <img src="radar.jpg" alt="Radar view with numbered callouts">
     <figcaption>Fig. 1 — Radar view. Numbered callouts match the list below.</figcaption>
   </figure>
   <div class="callouts">
@@ -260,7 +270,7 @@ footer a{color:var(--dim)}
   <h2>Leads — the working list</h2>
   <p class="lede-p">Every enriched, scored, sellable lead. This is your call sheet. Filters narrow it, exports ship it, and every row opens the full dossier. Columns: temperature, who, what happened, how long the window stays open, verification badges, and working status.</p>
   <figure>
-    <img src="leads.png" alt="Leads view with numbered callouts">
+    <img src="leads.jpg" alt="Leads view with numbered callouts">
     <figcaption>Fig. 2 — Leads view, filtered to 50+ (warm and hotter).</figcaption>
   </figure>
   <div class="callouts">
@@ -284,7 +294,7 @@ footer a{color:var(--dim)}
   <h2>The dossier — reading one lead</h2>
   <p class="lede-p">Click any lead row and the dossier slides in. This is your pre-call intelligence: <strong>read it before dialing</strong>. The temperature bars show exactly why the lead scored what it did, and the evidence link is your conversation opener.</p>
   <figure>
-    <img src="detail.png" alt="Lead dossier with numbered callouts">
+    <img src="detail.jpg" alt="Lead dossier with numbered callouts">
     <figcaption>Fig. 3 — Lead dossier. Everything the caller needs before dialing.</figcaption>
   </figure>
   <div class="callouts">
@@ -308,7 +318,7 @@ footer a{color:var(--dim)}
   <h2>Heatmap — where demand concentrates</h2>
   <p class="lede-p">The state grid aggregates every event signal: company layoffs, plant closures, turning-65 cohorts. Darker cells = more concentrated need. Use it to decide <strong>where to spend agent hours</strong> and where a local marketing push will land hardest.</p>
   <figure>
-    <img src="heatmap.png" alt="Heatmap view with numbered callouts">
+    <img src="heatmap.jpg" alt="Heatmap view with numbered callouts">
     <figcaption>Fig. 4 — Heatmap. Ten active states in this scan; ember = hottest.</figcaption>
   </figure>
   <div class="callouts">
@@ -330,7 +340,7 @@ footer a{color:var(--dim)}
   <h2>Playbook — the method, in-app</h2>
   <p class="lede-p">The fourth tab is the training manual, always one click away. New partner onboarding? Send them the app link and point them at this tab. It covers why the leads are hot, how temperature works, and the call scripts.</p>
   <figure>
-    <img src="playbook.png" alt="Playbook view with numbered callouts">
+    <img src="playbook.jpg" alt="Playbook view with numbered callouts">
     <figcaption>Fig. 5 — Playbook tab. The agency-facing explainer.</figcaption>
   </figure>
   <div class="callouts">
@@ -347,7 +357,7 @@ footer a{color:var(--dim)}
   <h2>Webhook — hands-off delivery</h2>
   <p class="lede-p">Want hot leads pushed into your CRM the moment they score instead of checking the app? Set the webhook once and every new <strong>80+ lead</strong> POSTs as JSON automatically.</p>
   <figure>
-    <img src="webhook.png" alt="Webhook modal with numbered callouts">
+    <img src="webhook.jpg" alt="Webhook modal with numbered callouts">
     <figcaption>Fig. 6 — Webhook configuration, opened from the Leads toolbar.</figcaption>
   </figure>
   <div class="callouts">
