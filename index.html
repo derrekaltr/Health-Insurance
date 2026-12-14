@@ -448,6 +448,59 @@ kbd{
   border-radius:999px;padding:8px 14px;font-family:var(--mono);font-size:12px;margin-bottom:14px;
 }
 .webhook-card .row{display:flex;gap:8px;justify-content:flex-end}
+
+/* ---------- call sheet (printable) ---------- */
+.callsheet{
+  position:fixed;inset:0;z-index:50;background:var(--ink);
+  overflow-y:auto;
+}
+.cs-page{
+  max-width:760px;margin:28px auto;background:var(--ink);
+  border:1px solid var(--line2);border-radius:4px;padding:36px 44px;
+}
+.cs-kicker{
+  font-family:var(--mono);font-size:10px;letter-spacing:0.22em;
+  text-transform:uppercase;color:var(--mint);margin-bottom:10px;
+}
+.cs-name{
+  font-family:var(--sans);font-weight:800;font-stretch:118%;font-size:34px;
+  text-transform:uppercase;letter-spacing:-0.005em;line-height:1.02;margin-bottom:6px;
+}
+.cs-event{font-size:15px;color:var(--dim);margin-bottom:22px}
+.cs-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+.cs-box{border:1px solid var(--ink-line);border-radius:4px;padding:14px 16px}
+.cs-box .lbl{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--faint);margin-bottom:8px;
+}
+.cs-big{font-family:var(--sans);font-weight:800;font-size:30px;line-height:1}
+.cs-sub{font-size:12.5px;color:var(--dim);margin-top:4px}
+.cs-contact-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--ink-line-soft);font-size:14px}
+.cs-contact-row:last-child{border-bottom:none}
+.cs-contact-row .k{color:var(--faint);font-family:var(--mono);font-size:11px;align-self:center}
+.cs-script{
+  background:var(--mint-wash);border:1px solid var(--mint-dim);border-left:3px solid var(--mint);
+  border-radius:4px;padding:14px 18px;margin:6px 0 18px;font-size:14.5px;line-height:1.6;font-style:italic;
+}
+.cs-script .who{display:block;font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.cs-evidence{
+  border:1px dashed var(--line2);border-radius:4px;padding:12px 16px;margin-bottom:18px;
+  font-size:12.5px;color:var(--dim);line-height:1.55;
+}
+.cs-evidence .lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:0.18em;text-transform:uppercase;color:var(--faint);display:block;margin-bottom:6px}
+.cs-notes .lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:0.18em;text-transform:uppercase;color:var(--faint);display:block;margin-bottom:8px}
+.cs-notes-lines{border-top:1px solid var(--ink-line);height:120px;
+  background:repeating-linear-gradient(to bottom, transparent, transparent 30px, var(--ink-line-soft) 30px, var(--ink-line-soft) 31px)}
+.cs-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:20px}
+@media print{
+  body *{visibility:hidden}
+  .callsheet, .callsheet *{visibility:visible}
+  .callsheet{position:absolute;inset:0;overflow:visible;background:#fff}
+  .cs-page{border:none;margin:0;max-width:100%}
+  .cs-actions{display:none}
+  /* print in light mode for paper: invert the palette */
+  .callsheet{filter:invert(0.92) hue-rotate(180deg)}
+}
 .webhook-card .preset-row{display:flex;gap:6px;margin:-6px 0 14px}
 .preset-chip{
   font-family:var(--mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;
@@ -668,6 +721,11 @@ kbd{
           <div id="zones"></div>
         </div>
       </div>
+    </div></section>
+
+    <section class="view" id="view-analytics"><div class="view-inner"><div class="playbook">
+      <div class="lede">What actually closes. Every number below comes from your own statuses — mark leads sold or passed and this page tells you where the money is.</div>
+      <div id="analytics-body"></div>
     </div></section>
 
     <section class="view" id="view-playbook"><div class="view-inner"><div class="playbook">
@@ -1594,6 +1652,7 @@ const NAV = [
   ['radar','Radar', ICONS.radar, ()=>S.signals.length],
   ['leads','Leads', ICONS.leads, ()=>S.leads.length],
   ['heatmap','Heatmap', ICONS.heat, ()=>S.events.length],
+  ['analytics','Analytics', ICONS.book, ()=>0],
   ['playbook','Playbook', ICONS.book, ()=>0],
 ];
 let activeView = 'radar';
@@ -1613,6 +1672,7 @@ function switchView(v){
   renderNav();
   if(v==='leads') renderLeads();
   if(v==='heatmap') renderHeatmap();
+  if(v==='analytics') renderAnalytics();
 }
 function renderStats(){
   const hot = S.leads.filter(l=>l.temp>=80).length;
@@ -1807,9 +1867,14 @@ function openDetail(id){
       </select>
       <div class="detail-actions" style="margin-top:12px">
         <button class="btn" id="d-copy">COPY CONTACT</button>
+        <button class="btn primary" id="d-callsheet">CALL SHEET</button>
       </div>
     </div>`;
   $('#detail').classList.add('open');
+  $('#d-callsheet').addEventListener('click', () => {
+    $('#detail').classList.remove('open');
+    renderCallSheet(l);
+  });
   $('#d-status').addEventListener('change', e => {
     l.status = e.target.value; saveState(); renderLeads();
     SYNC.touch(l);  // stamp + push so partners see the change
@@ -1869,7 +1934,151 @@ function renderHeatmap(){
   }).join('') : `<div class="empty-note">No events yet — run a scan.</div>`;
 }
 
-/* ---------- exports ---------- */
+/* ---------- analytics view ---------- */
+function renderAnalytics(){
+  const body = $('#analytics-body');
+  if(!body) return;
+  const L = S.leads;
+  if(L.length < 3){
+    body.innerHTML = `<div class="empty-note">Not enough data yet — scan and work some leads first.<br>Analytics reads your statuses (new / working / sold / passed).</div>`;
+    return;
+  }
+  const sold = L.filter(l=>l.status==='sold');
+  const passed = L.filter(l=>l.status==='passed');
+  const worked = sold.length + passed.length;
+  const closeRate = worked ? Math.round(100*sold.length/worked) : 0;
+  const avgTempSold = sold.length ? Math.round(sold.reduce((a,l)=>a+l.temp,0)/sold.length) : 0;
+
+  const breakdown = (keyFn, label) => {
+    const groups = {};
+    for(const l of L){
+      const k = keyFn(l) || '—';
+      if(!groups[k]) groups[k] = {total:0, sold:0, passed:0, working:0};
+      const g = groups[k];
+      g.total++;
+      if(l.status==='sold') g.sold++;
+      else if(l.status==='passed') g.passed++;
+      else if(l.status==='working') g.working++;
+    }
+    const rows = Object.entries(groups)
+      .map(([k,g]) => ({k, ...g, rate: (g.sold+g.passed) ? Math.round(100*g.sold/(g.sold+g.passed)) : null}))
+      .sort((a,b)=> (b.rate??-1) - (a.rate??-1) || b.total - a.total);
+    return {label, rows};
+  };
+  const bySource = breakdown(l=>'reddit:'+l.source === 'reddit:demo' ? 'demo' : l.source, 'SOURCE');
+  const byEvent = breakdown(l=>l.event, 'TRIGGER EVENT');
+  const byState = breakdown(l=>l.state || '—', 'STATE');
+
+  const table = (b) => `
+    <div class="pb-sec">
+      <h2>BY ${b.label}</h2>
+      <table class="pb-table">
+        <thead><tr><th>${b.label}</th><th>LEADS</th><th>SOLD</th><th>PASSED</th><th>CLOSE RATE</th></tr></thead>
+        <tbody>
+          ${b.rows.map(r=>`
+            <tr>
+              <td>${esc(r.k)}</td>
+              <td>${r.total}</td>
+              <td>${r.sold}</td>
+              <td>${r.passed}</td>
+              <td>${r.rate===null ? '<span style="color:var(--faint)">—</span>' : '<span style="color:'+(r.rate>=50?'var(--mint)':'var(--temp-warm)')+';font-family:var(--mono)">'+r.rate+'%</span>'}</td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>`;
+
+  body.innerHTML = `
+    <div class="pb-sec">
+      <h2>THE PULSE</h2>
+      <div class="cs-grid" style="grid-template-columns:repeat(4,1fr)">
+        <div class="cs-box"><div class="lbl">LEADS TOTAL</div><div class="cs-big">${L.length}</div></div>
+        <div class="cs-box"><div class="lbl">SOLD</div><div class="cs-big" style="color:var(--mint)">${sold.length}</div></div>
+        <div class="cs-box"><div class="lbl">CLOSE RATE</div><div class="cs-big">${closeRate}%</div><div class="cs-sub">${worked} worked of ${L.length}</div></div>
+        <div class="cs-box"><div class="lbl">AVG TEMP OF SOLD</div><div class="cs-big" style="color:${tempColor(avgTempSold)}">${avgTempSold||'—'}</div></div>
+      </div>
+    </div>
+    ${table(bySource)}
+    ${table(byEvent)}
+    ${table(byState)}
+    <div class="fine-print">
+      Close rate = sold / (sold + passed). Leads still new or working don't count yet. Mark leads honestly — this page is only as good as your statuses. DEMO leads included; filter them in the Leads tab before exporting if you want real-only numbers.
+    </div>`;
+}
+
+
+const CS_SCRIPTS = {
+  layoff:  'Hi {first}, this is {agent} with the agency. I saw that {company} let a group go in {city} recently — that\'s a rough deal, and the insurance piece is usually the most confusing part of it. I help people in exactly this situation sort out their options before the COBRA deadline bites. Do you have two minutes now, or should I call back tonight?',
+  cobra:   'Hi {first}, this is {agent}. Your post about the {amount} COBRA quote came across my desk — that\'s about double what comparable marketplace plans run in {state} right now. Want me to run the numbers for your zip code so you can compare before the election window closes?',
+  medicare65: 'Hi {first} — happy early birthday. You\'re coming up on your Medicare initial enrollment window and there are a couple of decisions in there that are expensive to get wrong. I do exactly this for a living — fifteen minutes this week?',
+  newbaby: 'Hi {first}, congratulations on the new baby! You\'ve got a 60-day special enrollment window to get them on a plan, and the timing rules trip a lot of new parents up. I can walk you through the options in ten minutes — when\'s a good time?',
+  move:    'Hi {first}, this is {agent}. Moving states is one of the few things that opens a special enrollment window — but your old plan\'s network probably doesn\'t work in {state}. I specialize in exactly these transitions. Can I pull the options for your new zip?',
+  marriage:'Hi {first}, congratulations! Getting married opens a 60-day window to move onto a joint plan, and combining coverage is usually cheaper than two separate policies. Want me to price out what that looks like?',
+  ageout:  'Hi {first} — your birthday means you\'re coming off your parent\'s plan soon, and there\'s a window after coverage ends to lock in your own. First real plan is a minefield of deductibles; I make it quick. Got ten minutes?',
+  selfemp: 'Hi {first}, this is {agent}. Going out on your own means the employer plan is gone, but COBRA is usually the most expensive option on the table — the marketplace has plans built for the self-employed. Want a side-by-side before your window closes?',
+};
+function renderCallSheet(lead){
+  const s = SCORER[lead.event] || {win:60, label:lead.event};
+  const dLeft = windowDaysLeft(lead);
+  const first = (lead.name||'').split(/[\s_]+/)[0] || 'there';
+  const city = lead.enr?.city || lead.state || 'your area';
+  const stName = ST_NAME[lead.state] || lead.state || 'your state';
+  const amountMatch = (lead.title||'').match(/\$[\d,]+/);
+  const agent = window.leadflow?.agentName || 'your agent';
+  const script = (CS_SCRIPTS[lead.event] || CS_SCRIPTS.layoff)
+    .replace('{first}', first)
+    .replace('{agent}', agent)
+    .replace('{company}', lead.company || 'your employer')
+    .replace('{city}', city)
+    .replace('{state}', stName)
+    .replace('{amount}', amountMatch ? amountMatch[0] : 'the');
+  const div = document.createElement('div');
+  div.className = 'callsheet';
+  div.id = 'callsheet';
+  div.innerHTML = `
+    <div class="cs-page">
+      <div class="cs-kicker">Leadflow Radar · Call Sheet · ${esc(fmtDate(lead.detectedAt))}</div>
+      <div class="cs-name">${esc((lead.name||'Unknown').replace(/_/g,' '))}</div>
+      <div class="cs-event">${esc(eventLabel(lead))} · detected ${esc(fmtDate(lead.detectedAt))}</div>
+      <div class="cs-grid">
+        <div class="cs-box">
+          <div class="lbl">TEMPERATURE</div>
+          <div class="cs-big" style="color:${tempColor(lead.temp)}">${lead.temp}</div>
+          <div class="cs-sub">${lead.bucket.toUpperCase()} · ${(SCORER[lead.event]?.urg||25)}/40 urgency</div>
+        </div>
+        <div class="cs-box">
+          <div class="lbl">WINDOW</div>
+          <div class="cs-big" style="color:${dLeft>0&&dLeft<=20?'var(--temp-molten)':'var(--bone)'}">${dLeft>0 ? dLeft+'d' : 'CLOSED'}</div>
+          <div class="cs-sub">${s.win}-day window · ${dLeft>0 ? dLeft + ' days left' : 'enrollment window closed'}</div>
+        </div>
+      </div>
+      <div class="cs-box" style="margin-bottom:24px">
+        <div class="lbl">CONTACT</div>
+        <div class="cs-contact-row"><span class="k">PHONE</span><span>${lead.enr?.phone ? fmtPhone(lead.enr.phone) : '—'} ${lead.enr?.phoneVerified ? '· verified ' + (lead.enr.lineType||'') : ''}</span></div>
+        <div class="cs-contact-row"><span class="k">EMAIL</span><span>${lead.enr?.email ? esc(lead.enr.email) : '—'} ${lead.enr?.emailVerified ? '· verified' : ''}</span></div>
+        <div class="cs-contact-row"><span class="k">LOCATION</span><span>${esc(lead.enr?.city||'—')}${lead.state ? ', '+lead.state : ''}</span></div>
+        <div class="cs-contact-row"><span class="k">STATUS</span><span>${esc(lead.status)}</span></div>
+      </div>
+      <div class="cs-script">
+        <span class="who">OPENING SCRIPT — ${esc(eventLabel(lead))}</span>
+        "${esc(script)}"
+      </div>
+      <div class="cs-evidence">
+        <span class="lbl">EVIDENCE — READ BEFORE DIALING</span>
+        ${esc((lead.title||''))}<br>
+        <a href="${esc(lead.evidenceUrl)}" style="word-break:break-all">${esc(lead.evidenceUrl)}</a>
+      </div>
+      <div class="cs-notes">
+        <span class="lbl">CALL NOTES</span>
+        <div class="cs-notes-lines"></div>
+      </div>
+      <div class="cs-actions">
+        <button class="btn" onclick="document.getElementById('callsheet').remove()">CLOSE</button>
+        <button class="btn primary" onclick="window.print()">PRINT</button>
+      </div>
+    </div>`;
+  document.body.appendChild(div);
+}
+
 function exportCSV(){
   if(!S.leads.length) return toast('No leads to export');
   const rows = [['name','phone','email','city','state','event','temp','days_left','status','detected','evidence']];
@@ -1905,6 +2114,7 @@ function renderAll(){
   renderNav(); renderStats(); renderSources(); renderFeed();
   if(activeView==='leads') renderLeads();
   if(activeView==='heatmap') renderHeatmap();
+  if(activeView==='analytics') renderAnalytics();
   $('#store-info').textContent = S.leads.length + ' leads stored locally';
 }
 
