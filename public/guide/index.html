@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leadflow Radar — Partner Guide</title>
+<link rel="icon" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   LEADFLOW RADAR · PARTNER GUIDE — ALTR brand key
+   ============================================================ */
+:root{
+  --ink:        #1d1d1b;
+  --ink-raise:  #242422;
+  --ink-line:       rgba(235,236,220,0.14);
+  --ink-line-soft:  rgba(235,236,220,0.08);
+  --bone:       #ebecdc;
+  --bone-faint: rgba(235,236,220,0.9);
+  --dim:        rgba(235,236,220,0.72);
+  --faint:      rgba(235,236,220,0.5);
+  --mint:       #b6f2e5;
+  --mint-dim:   rgba(182,242,229,0.55);
+  --mint-wash:  rgba(182,242,229,0.06);
+  --on-mint:    #1d1d1b;
+  --temp-warm:  #f5c34b;
+  --temp-hot:   #f98e2b;
+  --temp-molten:#ff5a3c;
+  --temp-max:   #ff2e2e;
+  --sans:'Archivo','Helvetica Neue',sans-serif;
+  --mono:'Spline Sans Mono','SF Mono',monospace;
+  --radius-panel:4px;
+  --page-max:1060px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--ink);color:var(--bone);
+  font-family:var(--sans);font-size:15px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:999;opacity:0.6;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+}
+::selection{background:var(--mint);color:var(--on-mint)}
+a{color:var(--mint);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:var(--page-max);margin:0 auto;padding:48px}
+@media(max-width:760px){.wrap{padding:26px 18px}}
+
+/* ---------- header ---------- */
+header{padding:64px 0 40px;border-bottom:1px solid var(--ink-line)}
+.kicker{
+  font-family:var(--mono);font-size:11px;text-transform:uppercase;
+  letter-spacing:0.24em;color:var(--mint);margin-bottom:18px;
+}
+h1{
+  font-family:var(--sans);font-weight:800;font-stretch:118%;
+  font-size:clamp(42px,6.6vw,76px);line-height:1.0;
+  text-transform:uppercase;letter-spacing:-0.01em;
+}
+h1 .rf{color:var(--mint)}
+.sub{font-size:17px;color:var(--dim);max-width:62ch;margin-top:18px}
+.app-link{
+  display:inline-flex;align-items:center;gap:10px;margin-top:26px;
+  font-family:var(--mono);font-size:13px;color:var(--on-mint);
+  background:var(--mint);border-radius:999px;padding:10px 22px;
+  text-transform:uppercase;letter-spacing:0.1em;
+}
+.app-link:hover{filter:brightness(1.05);text-decoration:none}
+
+/* ---------- TOC ---------- */
+.toc{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:10px;padding:28px 0;border-bottom:1px solid var(--ink-line);
+}
+.toc a{
+  display:flex;gap:12px;align-items:baseline;
+  border:1px solid var(--ink-line);border-radius:var(--radius-panel);
+  padding:14px 16px;color:var(--bone);transition:border-color .15s;
+}
+.toc a:hover{border-color:var(--mint-dim);text-decoration:none}
+.toc .n{font-family:var(--mono);font-size:12px;color:var(--mint)}
+.toc .t{font-weight:600}
+.toc .d{font-size:12.5px;color:var(--faint);margin-left:auto;font-family:var(--mono)}
+
+/* ---------- sections ---------- */
+section{padding:56px 0;border-bottom:1px solid var(--ink-line)}
+section:last-of-type{border-bottom:none}
+.snum{
+  font-family:var(--mono);font-size:11px;text-transform:uppercase;
+  letter-spacing:0.24em;color:var(--mint);margin-bottom:10px;
+}
+h2{
+  font-family:var(--sans);font-weight:800;font-stretch:118%;
+  font-size:clamp(24px,3vw,33px);line-height:1.02;
+  text-transform:uppercase;letter-spacing:-0.005em;margin-bottom:16px;
+}
+.lede-p{color:var(--dim);max-width:70ch;margin-bottom:24px}
+.lede-p strong{color:var(--bone)}
+
+/* callout list keyed to image badges */
+.callouts{margin:0 0 26px}
+.co{display:flex;gap:16px;padding:13px 0;border-bottom:1px solid var(--ink-line-soft)}
+.co:last-child{border-bottom:none}
+.co .n{
+  flex:0 0 27px;width:27px;height:27px;border-radius:50%;
+  background:var(--mint);color:var(--on-mint);
+  font-family:var(--mono);font-size:13px;font-weight:500;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 0 3px rgba(182,242,229,.3);
+  margin-top:2px;
+}
+.co .b{min-width:0}
+.co .t{font-weight:600;margin-bottom:3px}
+.co p{color:var(--dim);font-size:14px;max-width:66ch}
+.co p strong{color:var(--bone)}
+
+/* figure */
+figure{margin:30px 0}
+figure img{
+  width:100%;display:block;border:1px solid var(--ink-line);
+  border-radius:var(--radius-panel);
+}
+figcaption{
+  font-family:var(--mono);font-size:11px;color:var(--faint);
+  text-transform:uppercase;letter-spacing:0.14em;margin-top:10px;
+}
+
+/* info panels */
+.note{
+  background:var(--mint-wash);border:1px solid var(--mint-dim);
+  border-radius:var(--radius-panel);padding:16px 20px;margin:24px 0;
+}
+.note .nt{
+  font-family:var(--mono);font-size:10.5px;text-transform:uppercase;
+  letter-spacing:0.18em;color:var(--mint);margin-bottom:6px;
+}
+.note p{color:var(--dim);font-size:14px}
+.note p strong{color:var(--bone)}
+.warn .nt{color:var(--temp-warm)}
+.warn{background:rgba(245,195,75,.05);border-color:rgba(245,195,75,.4)}
+
+/* tables */
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14px}
+th{
+  font-family:var(--mono);font-size:10px;letter-spacing:0.14em;color:var(--faint);
+  text-transform:uppercase;text-align:left;padding:8px 10px;
+  border-bottom:1px solid rgba(235,236,220,0.22);
+}
+td{padding:9px 10px;border-bottom:1px solid var(--ink-line);color:var(--dim);vertical-align:top}
+td:first-child{color:var(--bone);font-weight:600;white-space:nowrap}
+.temp-hot-t{color:var(--temp-molten)!important;font-family:var(--mono)}
+.temp-warm-t{color:var(--temp-warm)!important;font-family:var(--mono)}
+
+/* steps */
+ol.steps{margin:0 0 20px;padding:0;list-style:none;counter-reset:step}
+ol.steps li{
+  counter-increment:step;display:flex;gap:16px;padding:12px 0;
+  border-bottom:1px solid var(--ink-line-soft);
+}
+ol.steps li::before{
+  content:counter(step,decimal-leading-zero);
+  font-family:var(--mono);font-size:12px;color:var(--mint);
+  flex:0 0 30px;padding-top:2px;
+}
+ol.steps li .b{min-width:0}
+ol.steps p{color:var(--dim);font-size:14px}
+ol.steps p strong{color:var(--bone)}
+
+kbd{
+  font-family:var(--mono);font-size:10.5px;background:var(--ink-raise);
+  border:1px solid rgba(235,236,220,0.22);border-bottom-width:2px;border-radius:4px;
+  padding:1px 6px;color:var(--dim);
+}
+
+/* rise reveal */
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.rise{animation:rise .85s cubic-bezier(0.22,1,0.36,1) both}
+.d1{animation-delay:.08s}.d2{animation-delay:.18s}.d3{animation-delay:.28s}.d4{animation-delay:.4s}
+@media (prefers-reduced-motion:reduce){.rise{animation:none}}
+
+footer{
+  padding:40px 0 64px;font-family:var(--mono);font-size:11px;
+  color:var(--faint);letter-spacing:0.06em;line-height:1.8;
+}
+footer a{color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Partner SOP · Leadflow Radar v1</div>
+  <h1>LEAD<span class="rf">FLOW</span> RADAR<br>FIELD GUIDE</h1>
+  <p class="sub">Everything you need to work the system: what each screen does, what the numbers mean, and the exact order of operations for turning a life event into a sold policy.</p>
+  <a class="app-link" href="../index.html">Open the app ↗</a>
+</header>
+
+<nav class="toc">
+  <a href="#quickstart"><span class="n">01</span><span class="t">Quickstart</span><span class="d">5 min</span></a>
+  <a href="#radar"><span class="n">02</span><span class="t">Radar</span><span class="d">find leads</span></a>
+  <a href="#leads"><span class="n">03</span><span class="t">Leads</span><span class="d">work leads</span></a>
+  <a href="#dossier"><span class="n">04</span><span class="t">Dossier</span><span class="d">read a lead</span></a>
+  <a href="#heatmap"><span class="n">05</span><span class="t">Heatmap</span><span class="d">target zones</span></a>
+  <a href="#playbook"><span class="n">06</span><span class="t">Playbook</span><span class="d">method</span></a>
+  <a href="#webhook"><span class="n">07</span><span class="t">Webhook</span><span class="d">automation</span></a>
+  <a href="#faq"><span class="n">08</span><span class="t">Reference</span><span class="d">FAQ + tips</span></a>
+</nav>
+
+<!-- ================= 01 QUICKSTART ================= -->
+<section id="quickstart" class="rise">
+  <div class="snum">Section 01</div>
+  <h2>Quickstart — your first five minutes</h2>
+  <p class="lede-p">The app boots in <strong>DEMO mode</strong> and runs one sweep automatically so nothing is ever empty. DEMO data is tagged so you can tell it from real. When you're ready for live signals, flip the pill and scan.</p>
+  <ol class="steps">
+    <li><div class="b"><p><strong>Open the app.</strong> It lands on the Radar view with demo signals already flowing. Explore freely — DEMO data can't contaminate LIVE results.</p></div></li>
+    <li><div class="b"><p><strong>Click through the four tabs</strong> (left rail): Radar, Leads, Heatmap, Playbook. Each is covered in this guide.</p></div></li>
+    <li><div class="b"><p><strong>Open a lead.</strong> Leads tab → click any row → the dossier slides in with the full dossier: temperature breakdown, contact, evidence.</p></div></li>
+    <li><div class="b"><p><strong>Go live.</strong> Top-right pill → LIVE → RUN SCAN. The radar pulls real layoff news and sweeps Reddit for distress posts. Sources show green when healthy.</p></div></li>
+    <li><div class="b"><p><strong>Export.</strong> Leads tab → EXPORT CSV → you get a spreadsheet with every lead, filterable first if you want only hot ones.</p></div></li>
+  </ol>
+  <div class="note">
+    <div class="nt">Your data is yours</div>
+    <p>Leads live in <strong>your browser's local storage</strong>. Your partner's scans don't overwrite yours and vice versa. Export before clearing browser data or switching machines.</p>
+  </div>
+</section>
+
+<!-- ================= 02 RADAR ================= -->
+<section id="radar" class="rise d1">
+  <div class="snum">Section 02</div>
+  <h2>Radar — the live signal feed</h2>
+  <p class="lede-p">This is where leads are <strong>born</strong>. Every scan pulls signals from four sources; the feed shows them newest-first. Two kinds: <strong>PERSON</strong> (an individual raising their hand — the actual lead) and <strong>EVENT</strong> (a company layoff or a turning-65 cohort — targeting intelligence).</p>
+  <figure>
+    <img src="radar.png" alt="Radar view with numbered callouts">
+    <figcaption>Fig. 1 — Radar view. Numbered callouts match the list below.</figcaption>
+  </figure>
+  <div class="callouts">
+    <div class="co"><div class="n">1</div><div class="b"><div class="t">Navigation rail</div><p>The four tabs. Counters update live with signals, leads, and events. Your current view is highlighted mint.</p></div></div>
+    <div class="co"><div class="n">2</div><div class="b"><div class="t">Stats strip</div><p>Signals detected, leads enriched, how many are hot (80+), and the average temperature of your lead pool. Avg temp is your list quality gauge.</p></div></div>
+    <div class="co"><div class="n">3</div><div class="b"><div class="t">LIVE / DEMO pill</div><p>DEMO generates curated realistic signals — safe for demos and training. LIVE hits real network sources. Whatever mode you scan in, that's the data you get.</p></div></div>
+    <div class="co"><div class="n">4</div><div class="b"><div class="t">RUN SCAN</div><p>Triggers a full sweep of all four sources. In LIVE mode it takes a few seconds; the button shows a rotating sweep while working. Sources are also re-checked for health on every scan.</p></div></div>
+    <div class="co"><div class="n">5</div><div class="b"><div class="t">Signal row</div><p>One detected moment-of-need. Title and body text come from the source itself. The dot color shows intensity: ember = event, mint = person.</p></div></div>
+    <div class="co"><div class="n">6</div><div class="b"><div class="t">PERSON / EVENT chips</div><p>Person signals are individuals (a Reddit post about losing coverage). Event signals are companies or cohorts (a WARN notice, a state's turning-65 count). Only person signals become leads; events power the heatmap.</p></div></div>
+    <div class="co"><div class="n">7</div><div class="b"><div class="t">"→ lead" button</div><p>Converts that person signal into a lead immediately: enrichment runs, contact is looked up and verified, temperature is scored. Usually automatic on scan, this is for manual conversion of a signal you spotted first.</p></div></div>
+    <div class="co"><div class="n">8</div><div class="b"><div class="t">Source health</div><p>Green = live and healthy. Red = unreachable, with the reason (network, rate limit). Red sources don't stop the scan; the rest keep working. Reddit rotates through five subreddits across scans.</p></div></div>
+    <div class="co"><div class="n">9</div><div class="b"><div class="t">Pipeline log</div><p>The audit trail: what each source returned, what was deduped, what was enriched, webhook deliveries. If something looks wrong, the log says why.</p></div></div>
+  </div>
+  <div class="note">
+    <div class="nt">Scanning cadence</div>
+    <p>There's no auto-refresh — <strong>scan when you want fresh data</strong>. A natural rhythm: once in the morning, once after lunch. Every scan dedupes, so you never double-ship a lead.</p>
+  </div>
+</section>
+
+<!-- ================= 03 LEADS ================= -->
+<section id="leads" class="rise d2">
+  <div class="snum">Section 03</div>
+  <h2>Leads — the working list</h2>
+  <p class="lede-p">Every enriched, scored, sellable lead. This is your call sheet. Filters narrow it, exports ship it, and every row opens the full dossier. Columns: temperature, who, what happened, how long the window stays open, verification badges, and working status.</p>
+  <figure>
+    <img src="leads.png" alt="Leads view with numbered callouts">
+    <figcaption>Fig. 2 — Leads view, filtered to 50+ (warm and hotter).</figcaption>
+  </figure>
+  <div class="callouts">
+    <div class="co"><div class="n">1</div><div class="b"><div class="t">MIN TEMP filter</div><p>The single most important filter. <span class="temp-hot-t">80+ hot</span> = call today. <span class="temp-warm-t">50–79 warm</span> = nurture list. All = everything including archived cool leads.</p></div></div>
+    <div class="co"><div class="n">2</div><div class="b"><div class="t">EVENT filter</div><p>Filter by trigger: layoff, turning 65, new baby, moved states, marriage, aged off plan, self-employed, COBRA shock. Pair with temp: "layoff + 80+" is your hottest possible call list.</p></div></div>
+    <div class="co"><div class="n">3</div><div class="b"><div class="t">STATE filter</div><p>Only states you have leads in appear. Use with the Heatmap: see where demand concentrates, then filter your lead list to that state.</p></div></div>
+    <div class="co"><div class="n">4</div><div class="b"><div class="t">TEXT search</div><p>Searches name, post title, and city. Find "COBRA" mentions, a specific company's layoffs, or one lead by name.</p></div></div>
+    <div class="co"><div class="n">5</div><div class="b"><div class="t">EXPORT CSV</div><p>Downloads the <strong>currently filtered</strong> list — filter first, then export. Columns: name, phone, email, city, state, event, temp, days left, status, detected date, evidence URL. Drops straight into any CRM.</p></div></div>
+    <div class="co"><div class="n">6</div><div class="b"><div class="t">EXPORT JSON</div><p>Same data as JSON, including full enrichment records — for integrations and the webhook-minded.</p></div></div>
+    <div class="co"><div class="n">7</div><div class="b"><div class="t">WEBHOOK</div><p>Configure a push URL so every new 80+ lead POSTs to your CRM automatically the moment it scores. Covered in section 07.</p></div></div>
+    <div class="co"><div class="n">8</div><div class="b"><div class="t">Temperature badge</div><p>0–100. Color = bucket: <span class="temp-hot-t">ember/red = hot</span>, <span class="temp-warm-t">amber = warm</span>, mint = cool. The DEMO tag marks demo-mode leads so they never masquerade as real.</p></div></div>
+    <div class="co"><div class="n">9</div><div class="b"><div class="t">Window column</div><p>Days left in the special enrollment window, with the detection date. This is your urgency clock — when it says <strong>18d left</strong>, that person must choose a plan within 18 days or lose options.</p></div></div>
+    <div class="co"><div class="n">10</div><div class="b"><div class="t">Verification badges</div><p>What's been confirmed about the contact: <strong>phone verified</strong> (line check passed), <strong>email verified</strong> (deliverability passed), <strong>records match</strong> (public-records cross-reference), <strong>window closing</strong> (final third of the window — call now).</p></div></div>
+    <div class="co"><div class="n">11</div><div class="b"><div class="t">Status pill</div><p>Your working state: new → working → sold (or passed). Click any row to open the dossier and change it there. This is how a team divides a list without stepping on each other.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= 04 DOSSIER ================= -->
+<section id="dossier" class="rise d3">
+  <div class="snum">Section 04</div>
+  <h2>The dossier — reading one lead</h2>
+  <p class="lede-p">Click any lead row and the dossier slides in. This is your pre-call intelligence: <strong>read it before dialing</strong>. The temperature bars show exactly why the lead scored what it did, and the evidence link is your conversation opener.</p>
+  <figure>
+    <img src="detail.png" alt="Lead dossier with numbered callouts">
+    <figcaption>Fig. 3 — Lead dossier. Everything the caller needs before dialing.</figcaption>
+  </figure>
+  <div class="callouts">
+    <div class="co"><div class="n">1</div><div class="b"><div class="t">Temperature breakdown</div><p>The four score components, each with its bar: event urgency (max 40), source credibility (max 20), verification strength (max 25), window fit (max 15). If a lead surprises you, the bars explain it.</p></div></div>
+    <div class="co"><div class="n">2</div><div class="b"><div class="t">Contact block</div><p>Verified phone (with line type — mobile answers differently than landline), verified email, and city/state. COPY CONTACT puts it on your clipboard in one tap.</p></div></div>
+    <div class="co"><div class="n">3</div><div class="b"><div class="t">Window block</div><p>The event, days remaining, and total window size. The math is per event type: 60 days for most SEP events, 7 months for Medicare initial enrollment, 120 for aging off a parent's plan.</p></div></div>
+    <div class="co"><div class="n">4</div><div class="b"><div class="t">Evidence link</div><p><strong>The differentiator.</strong> The actual public source that triggered this lead — the Reddit post, the WARN notice, the news article. Read it and your opening line writes itself.</p></div></div>
+    <div class="co"><div class="n">5</div><div class="b"><div class="t">Status dropdown</div><p>new / working / sold / passed. Set it while the call is fresh. Sold leads stay in the list for commission tracking.</p></div></div>
+    <div class="co"><div class="n">6</div><div class="b"><div class="t">COPY CONTACT</div><p>Name, phone, and email to clipboard, formatted for pasting into a dialer or CRM note.</p></div></div>
+    <div class="co"><div class="n">7</div><div class="b"><div class="t">CLOSE</div><p>Or hit <kbd>Esc</kbd>. The lead keeps whatever status you set.</p></div></div>
+  </div>
+  <div class="note">
+    <div class="nt">Working a lead — the 10-second rule</div>
+    <p>The dossier gives you the trigger, the deadline, and the person's own words. Your opening references the event naturally: <em>"I saw [Company] had a layoff last week — I help people in exactly that situation."</em> You're not cold-calling; you're responding.</p>
+  </div>
+</section>
+
+<!-- ================= 05 HEATMAP ================= -->
+<section id="heatmap" class="rise d4">
+  <div class="snum">Section 05</div>
+  <h2>Heatmap — where demand concentrates</h2>
+  <p class="lede-p">The state grid aggregates every event signal: company layoffs, plant closures, turning-65 cohorts. Darker cells = more concentrated need. Use it to decide <strong>where to spend agent hours</strong> and where a local marketing push will land hardest.</p>
+  <figure>
+    <img src="heatmap.png" alt="Heatmap view with numbered callouts">
+    <figcaption>Fig. 4 — Heatmap. Ten active states in this scan; ember = hottest.</figcaption>
+  </figure>
+  <div class="callouts">
+    <div class="co"><div class="n">1</div><div class="b"><div class="t">The grid</div><p>One cell per state. Color = heat (sum of event severities this scan). The number in the corner is the raw heat value. Hover any cell for the state name.</p></div></div>
+    <div class="co"><div class="n">2</div><div class="b"><div class="t">Active states</div><p>States with events from the current data. Quiet states stay dark. A state can go hot from one big layoff (FedEx, 214 workers) or from its weekly turning-65 cohort.</p></div></div>
+    <div class="co"><div class="n">3</div><div class="b"><div class="t">Legend</div><p>The ramp matches the app's temperature language: <span class="temp-hot-t">molten 90+</span>, <span class="temp-warm-t">warm 55+</span>, mint = cool. Same colors as lead temps — learn it once, read everything.</p></div></div>
+    <div class="co"><div class="n">4</div><div class="b"><div class="t">Target zones</div><p>States ranked by heat, with the actual events driving each one. This is your priority list for the week: start calls at the top.</p></div></div>
+    <div class="co"><div class="n">5</div><div class="b"><div class="t">Zone heat value</div><p>The number to compare states by. Pair with the Leads tab: pick the zone, filter leads by that state, work the list.</p></div></div>
+  </div>
+  <div class="note">
+    <div class="nt">The weekly rhythm</div>
+    <p><strong>Monday:</strong> scan, read the zones, pick this week's 2–3 target states. <strong>Daily:</strong> scan, work new hot leads in target states first. The heatmap tells you where; the Leads list tells you who.</p>
+  </div>
+</section>
+
+<!-- ================= 06 PLAYBOOK ================= -->
+<section id="playbook" class="rise d1">
+  <div class="snum">Section 06</div>
+  <h2>Playbook — the method, in-app</h2>
+  <p class="lede-p">The fourth tab is the training manual, always one click away. New partner onboarding? Send them the app link and point them at this tab. It covers why the leads are hot, how temperature works, and the call scripts.</p>
+  <figure>
+    <img src="playbook.png" alt="Playbook view with numbered callouts">
+    <figcaption>Fig. 5 — Playbook tab. The agency-facing explainer.</figcaption>
+  </figure>
+  <div class="callouts">
+    <div class="co"><div class="n">1</div><div class="b"><div class="t">The premise</div><p>People buy in the 60 days after a life event, not on a schedule. Every section after this builds on it.</p></div></div>
+    <div class="co"><div class="n">2</div><div class="b"><div class="t">The window table</div><p>Every trigger type with its enrollment window and urgency. Worth memorizing: layoff = 60 days, turning 65 = 7 months, aging off = 120 days.</p></div></div>
+    <div class="co"><div class="n">3</div><div class="b"><div class="t">Call scripts</div><p>Three ready openings keyed to the trigger type — layoff, turning 65, Reddit-derived. They reference the event naturally, which is the whole advantage.</p></div></div>
+    <div class="co"><div class="n">4</div><div class="b"><div class="t">Fine print</div><p>How leads are found, what the badges mean, TCPA responsibilities. Read it once so nothing surprises you on a call.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= 07 WEBHOOK ================= -->
+<section id="webhook" class="rise d2">
+  <div class="snum">Section 07</div>
+  <h2>Webhook — hands-off delivery</h2>
+  <p class="lede-p">Want hot leads pushed into your CRM the moment they score instead of checking the app? Set the webhook once and every new <strong>80+ lead</strong> POSTs as JSON automatically.</p>
+  <figure>
+    <img src="webhook.png" alt="Webhook modal with numbered callouts">
+    <figcaption>Fig. 6 — Webhook configuration, opened from the Leads toolbar.</figcaption>
+  </figure>
+  <div class="callouts">
+    <div class="co"><div class="n">1</div><div class="b"><div class="t">Endpoint URL</div><p>Your CRM's inbound webhook URL (Zapier, Make, HubSpot, a custom script — anything that accepts a POST). Saved in your browser; the app remembers it across sessions.</p></div></div>
+    <div class="co"><div class="n">2</div><div class="b"><div class="t">SAVE</div><p>Stores the URL. From now on, scoring a new 80+ lead fires a delivery attempt automatically, logged in the pipeline log.</p></div></div>
+    <div class="co"><div class="n">3</div><div class="b"><div class="t">SEND TEST</div><p>Fires a sample payload so you can verify the connection end-to-end before trusting it. Check your CRM received it.</p></div></div>
+    <div class="co"><div class="n">4</div><div class="b"><div class="t">CLOSE</div><p>Dismiss without saving. Delivery attempts are fire-and-forget: a failed webhook never blocks lead processing.</p></div></div>
+  </div>
+  <div class="note">
+    <div class="nt">Payload</div>
+    <p>The POST body is the full lead record as JSON: id, name, state, event, temp, enrichment (phone/email with verification flags), evidence URL, detected timestamp. Delivery only happens <strong>while the app is open</strong> — the webhook fires from your browser, not a server. Export is the batch alternative.</p>
+  </div>
+</section>
+
+<!-- ================= 08 REFERENCE ================= -->
+<section id="faq" class="rise d3">
+  <div class="snum">Section 08</div>
+  <h2>Reference — quick answers</h2>
+  <table>
+    <thead><tr><th>Question</th><th>Answer</th></tr></thead>
+    <tbody>
+      <tr><td>DEMO vs LIVE data?</td><td>DEMO leads carry a DEMO tag forever, whatever mode you later scan in. LIVE data only comes from real sources; failed sources show red with a reason — the app never fakes live data.</td></tr>
+      <tr><td>Where do leads live?</td><td>In your browser (localStorage). They survive refresh and restart. They don't sync between partners or machines — export to move them.</td></tr>
+      <tr><td>A source shows red?</td><td>Common cause is rate limiting (Reddit bridge, GDELT). It recovers on its own; just scan again later. The other sources keep working meanwhile.</td></tr>
+      <tr><td>Why 0 new signals?</td><td>You scanned recently and dedupe is doing its job, or the moment was quiet. Reddit rotates subreddits across scans — variety comes with successive scans.</td></tr>
+      <tr><td>What's a good scan rhythm?</td><td>Twice daily. More is noise; less misses windows. The pipeline log tells you what each scan found.</td></tr>
+      <tr><td>Best filter combo?</td><td>MIN TEMP 80 + EVENT layoff = call-today list. Add STATE to focus on your heatmap zones.</td></tr>
+      <tr><td>How do partners split work?</td><td>By state filter or by status pill: one works new while another works working. The status field is the handoff.</td></tr>
+      <tr><td>Rerun the self-tests?</td><td>Open the browser console and run <kbd>leadflow.test()</kbd> — 11 checks on the pattern engine, scorer, and dedupe.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note warn">
+    <div class="nt">Compliance corner</div>
+    <p>Leads are found in public life-event signals and enriched via directory lookup — the person never opted in to contact. Manual dialing, DNC scrubbing, and caller-ID rules are on the calling side. The Playbook's fine print covers this; read it before your first call session.</p>
+  </div>
+</section>
+
+<footer>
+  LEADFLOW RADAR · PARTNER GUIDE v1.0 — DEC 2026<br>
+  App: <a href="../index.html">derrekaltr.github.io/Health-Insurance</a> · Source: <a href="https://github.com/derrekaltr/Health-Insurance">github.com/derrekaltr/Health-Insurance</a><br>
+  Guide uses live screenshots of the app in DEMO mode. Numbers in images are sample data.
+</footer>
+
+</div>
+</body>
+</html>
