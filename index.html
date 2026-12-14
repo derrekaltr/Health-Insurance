@@ -900,18 +900,35 @@ const SYNC = {
   },
   /* union-merge remote store into local; status changes last-touched-wins */
   merge(remoteStore){
-    if(!remoteStore || !Array.isArray(remoteStore.leads)) return {added:0, updated:0};
+    const res = {added:0, updated:0, sigAdded:0, evAdded:0};
+    if(!remoteStore || !Array.isArray(remoteStore.leads)) return res;
     const byId = new Map(S.leads.map(l => [l.id, l]));
-    let added = 0, updated = 0;
     for(const rl of remoteStore.leads){
       const local = byId.get(rl.id);
-      if(!local){ S.leads.push(rl); byId.set(rl.id, rl); added++; continue; }
+      if(!local){ S.leads.push(rl); byId.set(rl.id, rl); res.added++; continue; }
       const lt = (l)=> new Date(l._syncTouchedAt || l.enrichedAt || 0).getTime();
-      if(lt(rl) > lt(local)){ local.status = rl.status; updated++; }
+      if(lt(rl) > lt(local)){ local.status = rl.status; res.updated++; }
     }
-    return {added, updated};
+    // signals: union by fingerprint, newest first
+    if(Array.isArray(remoteStore.signals)){
+      const seenFp = new Set(S.signals.map(s => s.fp || s.id));
+      const add = remoteStore.signals.filter(s => s.fp && !seenFp.has(s.fp));
+      for(const s of add){ seenFp.add(s.fp); S.signals.push(s); }
+      S.signals.sort((a,b)=> new Date(b.detectedAt) - new Date(a.detectedAt));
+      res.sigAdded = add.length;
+    }
+    // events: union by fingerprint
+    if(Array.isArray(remoteStore.events)){
+      const seenFp = new Set(S.events.map(e => e.fp || e.id));
+      const add = remoteStore.events.filter(e => e.fp && !seenFp.has(e.fp));
+      for(const e of add){ seenFp.add(e.fp); S.events.push(e); }
+      S.events.sort((a,b)=> new Date(b.detectedAt) - new Date(a.detectedAt));
+      res.evAdded = add.length;
+    }
+    return res;
   },
   toStore(){
+    const cap = (arr, n) => arr.slice(0, n);
     return {
       leads: S.leads.map(l => ({
         id:l.id, name:l.name, state:l.state, event:l.event, source:l.source,
@@ -919,6 +936,18 @@ const SYNC = {
         detectedAt:l.detectedAt, enrichedAt:l.enrichedAt, evidenceUrl:l.evidenceUrl,
         status:l.status, demo:!!l.demo, enr:l.enr,
         _syncTouchedAt: l._syncTouchedAt || l.enrichedAt,
+      })),
+      signals: cap(S.signals, 200).map(s => ({
+        id:s.id, source:s.source, kind:s.kind, event:s.event, title:s.title,
+        body:(s.body||'').slice(0,200), url:s.url, state:s.state||s.person?.state||'',
+        company:s.company||'', severity:s.severity||1, detectedAt:s.detectedAt,
+        fp:s.fp, demo:!!s._demo, bot:!!s.botScan,
+      })),
+      events: cap(S.events, 120).map(e => ({
+        id:e.id, source:e.source, event:e.event, title:e.title,
+        body:(e.body||'').slice(0,160), url:e.url, state:e.state||'',
+        company:e.company||'', location:e.location||'', severity:e.severity||0.6,
+        detectedAt:e.detectedAt, fp:e.fp,
       })),
       updatedAt: nowISO(),
     };
@@ -931,9 +960,9 @@ const SYNC = {
       S._storeUpdatedAt = remote.updatedAt || null;   // bot freshness
       if(window._updateBotIndicator) window._updateBotIndicator();
       const r = this.merge(remote);
-      if(r.added || r.updated){ saveState(); renderAll(); }
-      setSyncIndicator('on', r.added + ' new · ' + r.updated + ' updated from team');
-      if(!silent) toast('Team sync: +' + r.added + ' leads, ~' + r.updated + ' updated');
+      if(r.added || r.updated || r.sigAdded || r.evAdded){ saveState(); renderAll(); }
+      setSyncIndicator('on', r.added + ' leads · ' + r.sigAdded + ' signals · ' + r.evAdded + ' events from team');
+      if(!silent) toast('Team sync: +' + r.added + ' leads, +' + r.sigAdded + ' signals, +' + r.evAdded + ' events');
       return r;
     }catch(e){
       setSyncIndicator('err', String(e.message).slice(0,60));

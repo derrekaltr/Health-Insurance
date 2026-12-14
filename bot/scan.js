@@ -194,7 +194,7 @@ async function main(){
   }
 
   // read remote store for dedupe against existing leads
-  let remote = {leads:[]};
+  let remote = {leads:[], signals:[], events:[]};
   try{ remote = await readStore(); }catch(e){ console.log('  store read failed (fresh): ' + e.message); }
   const seen = new Set((remote.leads||[]).map(l => l.id));
 
@@ -203,7 +203,6 @@ async function main(){
   const newLeads = [];
   for(const sig of persons){
     const fp = fingerprint(sig);
-    // dedupe against store by fingerprint embedded in id
     const id = 'ld_bot_' + fp.replace(/\|/g,'_').slice(0,40);
     if(seen.has(id)) continue;
     seen.add(id);
@@ -223,9 +222,28 @@ async function main(){
   }
   console.log('  enriched ' + made + ' new leads (of ' + persons.length + ' person signals)');
 
+  // signals + events: merge with the store's by fingerprint (keep newest first, cap)
+  const prevSigs = remote.signals || [];
+  const prevEvs = remote.events || [];
+  const sigFp = new Set(prevSigs.map(s => s.fp));
+  const evFp = new Set(prevEvs.map(e => e.fp));
+  const slimSignal = s => ({ id:s.id, source:s.source, kind:s.kind, event:s.event,
+    title:s.title, body:(s.body||'').slice(0,200), url:s.url,
+    state:s.state||s.person?.state||'', company:s.company||'', severity:s.severity||1,
+    detectedAt:s.detectedAt, fp:fingerprint(s), bot:true });
+  const slimEvent = e => ({ id:e.id, source:e.source, event:e.event, title:e.title,
+    body:(e.body||'').slice(0,160), url:e.url, state:e.state||'', company:e.company||'',
+    location:e.location||'', severity:e.severity||0.6, detectedAt:e.detectedAt, fp:fingerprint(e) });
+  const newSigs = all.filter(s => s.kind==='person').map(slimSignal).filter(s => !sigFp.has(s.fp));
+  const newEvs = all.filter(s => s.kind==='event').map(slimEvent).filter(e => !evFp.has(e.fp));
+  const signals = [...prevSigs, ...newSigs].sort((a,b)=> new Date(b.detectedAt) - new Date(a.detectedAt)).slice(0,200);
+  const events = [...prevEvs, ...newEvs].sort((a,b)=> new Date(b.detectedAt) - new Date(a.detectedAt)).slice(0,120);
+  console.log('  signals: ' + newSigs.length + ' new (' + signals.length + ' total), events: ' + newEvs.length + ' new (' + events.length + ' total)');
+
   // merge: existing leads first, then new (cap total)
   const store = {
     leads: [...(remote.leads||[]), ...newLeads].slice(-MAX_LEADS),
+    signals, events,
     updatedAt: nowISO(),
   };
   await writeStore(store);
