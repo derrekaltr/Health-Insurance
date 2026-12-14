@@ -211,13 +211,14 @@ footer a{color:var(--dim)}
 
 <nav class="toc">
   <a href="#quickstart"><span class="n">01</span><span class="t">Quickstart</span><span class="d">5 min</span></a>
-  <a href="#radar"><span class="n">02</span><span class="t">Radar</span><span class="d">find leads</span></a>
-  <a href="#leads"><span class="n">03</span><span class="t">Leads</span><span class="d">work leads</span></a>
-  <a href="#dossier"><span class="n">04</span><span class="t">Dossier</span><span class="d">read a lead</span></a>
-  <a href="#heatmap"><span class="n">05</span><span class="t">Heatmap</span><span class="d">target zones</span></a>
-  <a href="#playbook"><span class="n">06</span><span class="t">Playbook</span><span class="d">method</span></a>
-  <a href="#webhook"><span class="n">07</span><span class="t">Webhook</span><span class="d">automation</span></a>
-  <a href="#faq"><span class="n">08</span><span class="t">Reference</span><span class="d">FAQ + tips</span></a>
+  <a href="#teamsync"><span class="n">02</span><span class="t">Team sync</span><span class="d">shared list</span></a>
+  <a href="#radar"><span class="n">03</span><span class="t">Radar</span><span class="d">find leads</span></a>
+  <a href="#leads"><span class="n">04</span><span class="t">Leads</span><span class="d">work leads</span></a>
+  <a href="#dossier"><span class="n">05</span><span class="t">Dossier</span><span class="d">read a lead</span></a>
+  <a href="#heatmap"><span class="n">06</span><span class="t">Heatmap</span><span class="d">target zones</span></a>
+  <a href="#playbook"><span class="n">07</span><span class="t">Playbook</span><span class="d">method</span></a>
+  <a href="#webhook"><span class="n">08</span><span class="t">Webhook</span><span class="d">automation</span></a>
+  <a href="#faq"><span class="n">09</span><span class="t">Reference</span><span class="d">FAQ + tips</span></a>
 </nav>
 
 <!-- ================= 01 QUICKSTART ================= -->
@@ -227,25 +228,50 @@ footer a{color:var(--dim)}
   <p class="lede-p">The app boots in <strong>DEMO mode</strong> and runs one sweep automatically so nothing is ever empty. DEMO data is tagged so you can tell it from real. When you're ready for live signals, flip the pill and scan.</p>
   <ol class="steps">
     <li><div class="b"><p><strong>Open the app.</strong> It lands on the Radar view with demo signals already flowing. Explore freely — DEMO data can't contaminate LIVE results.</p></div></li>
+    <li><div class="b"><p><strong>Join the team.</strong> Gear icon → Team sync → toggle on, paste the Team ID from the team owner (add the team token too if you'll be scanning). The shared lead list pulls in automatically.</p></div></li>
     <li><div class="b"><p><strong>Click through the four tabs</strong> (left rail): Radar, Leads, Heatmap, Playbook. Each is covered in this guide.</p></div></li>
-    <li><div class="b"><p><strong>Open a lead.</strong> Leads tab → click any row → the dossier slides in with the full dossier: temperature breakdown, contact, evidence.</p></div></li>
+    <li><div class="b"><p><strong>Open a lead.</strong> Leads tab → click any row → the dossier slides in: temperature breakdown, contact, evidence.</p></div></li>
     <li><div class="b"><p><strong>Go live.</strong> Top-right pill → LIVE → RUN SCAN. The radar pulls real layoff news and sweeps Reddit for distress posts. Sources show green when healthy.</p></div></li>
     <li><div class="b"><p><strong>Export.</strong> Leads tab → EXPORT CSV → you get a spreadsheet with every lead, filterable first if you want only hot ones.</p></div></li>
   </ol>
   <div class="note">
-    <div class="nt">Your data is yours</div>
-    <p>Leads live in <strong>your browser's local storage</strong>. Your partner's scans don't overwrite yours and vice versa. Export before clearing browser data or switching machines.</p>
+    <div class="nt">Your data is yours — until you join the team</div>
+    <p>Leads live in <strong>your browser's local storage</strong> until team sync is on. With sync on, the team store is the source of truth: scans push, pulls merge, and exports work the same either way. Export before clearing browser data or switching machines.</p>
   </div>
 </section>
 
-<!-- ================= 02 RADAR ================= -->
-<section id="radar" class="rise d1">
+<!-- ================= 02 TEAM SYNC ================= -->
+<section id="teamsync" class="rise d1">
   <div class="snum">Section 02</div>
+  <h2>Team sync — one shared lead list</h2>
+  <p class="lede-p">Turn sync on and every partner sees the same leads: scans push new finds to the shared team store, status changes propagate, and a fresh browser pulls the full history. The gear icon in the top bar opens settings.</p>
+  <figure>
+    <img src="settings.jpg" alt="Settings modal with numbered callouts">
+    <figcaption>Fig. 2 — Settings: team sync toggle, credentials, and enrichment API keys.</figcaption>
+  </figure>
+  <div class="callouts">
+    <div class="co"><div class="n">1</div><div class="b"><div class="t">Sync toggle</div><p>Off = leads stay local to your browser (the default). On = you join the team store. Toggle any time; your local list merges, nothing is lost.</p></div></div>
+    <div class="co"><div class="n">2</div><div class="b"><div class="t">Team ID</div><p>The team store's identifier — get it from the team owner. Everyone needs it, readers and writers alike.</p></div></div>
+    <div class="co"><div class="n">3</div><div class="b"><div class="t">Team token</div><p>Only machines that <strong>scan</strong> need this write credential. A partner with just the team ID can read the list and change statuses (their changes ride along with the next writer's sync); a partner with the token can push new leads directly.</p></div></div>
+    <div class="co"><div class="n">4</div><div class="b"><div class="t">SYNC NOW / PULL</div><p>SYNC NOW merges the team store into your list. PULL replaces your local list with the store's — use it to recover a clean copy or adopt the team state exactly.</p></div></div>
+    <div class="co"><div class="n">5</div><div class="b"><div class="t">Directory API key</div><p>Optional. With a numlookupapi key, enrichment does real name+state → phone/email lookups instead of simulation. Blank = simulated, which is fine for demos.</p></div></div>
+    <div class="co"><div class="n">6</div><div class="b"><div class="t">Phone validation key</div><p>Optional numverify key — real line-type and validity checks on every phone. Failed checks mark the lead unverified, same as the simulator.</p></div></div>
+    <div class="co"><div class="n">7</div><div class="b"><div class="t">SAVE</div><p>Persists everything to this browser. After saving with sync on, the first pull happens automatically.</p></div></div>
+  </div>
+  <div class="note">
+    <div class="nt">How conflicts resolve</div>
+    <p>Leads merge by ID — the union wins. Status changes are <strong>last-touched-wins</strong>: if two partners mark different statuses, whoever saved later is what the team sees. The rail indicator shows sync state at all times: mint dot = connected, and the log line records every push/pull.</p>
+  </div>
+</section>
+
+<!-- ================= 03 RADAR ================= -->
+<section id="radar" class="rise d1">
+  <div class="snum">Section 03</div>
   <h2>Radar — the live signal feed</h2>
   <p class="lede-p">This is where leads are <strong>born</strong>. Every scan pulls signals from four sources; the feed shows them newest-first. Two kinds: <strong>PERSON</strong> (an individual raising their hand — the actual lead) and <strong>EVENT</strong> (a company layoff or a turning-65 cohort — targeting intelligence).</p>
   <figure>
     <img src="radar.jpg" alt="Radar view with numbered callouts">
-    <figcaption>Fig. 1 — Radar view. Numbered callouts match the list below.</figcaption>
+    <figcaption>Fig. 3 — Radar view. Numbered callouts match the list below.</figcaption>
   </figure>
   <div class="callouts">
     <div class="co"><div class="n">1</div><div class="b"><div class="t">Navigation rail</div><p>The four tabs. Counters update live with signals, leads, and events. Your current view is highlighted mint.</p></div></div>
@@ -266,12 +292,12 @@ footer a{color:var(--dim)}
 
 <!-- ================= 03 LEADS ================= -->
 <section id="leads" class="rise d2">
-  <div class="snum">Section 03</div>
+  <div class="snum">Section 04</div>
   <h2>Leads — the working list</h2>
   <p class="lede-p">Every enriched, scored, sellable lead. This is your call sheet. Filters narrow it, exports ship it, and every row opens the full dossier. Columns: temperature, who, what happened, how long the window stays open, verification badges, and working status.</p>
   <figure>
     <img src="leads.jpg" alt="Leads view with numbered callouts">
-    <figcaption>Fig. 2 — Leads view, filtered to 50+ (warm and hotter).</figcaption>
+    <figcaption>Fig. 4 — Leads view, filtered to 50+ (warm and hotter).</figcaption>
   </figure>
   <div class="callouts">
     <div class="co"><div class="n">1</div><div class="b"><div class="t">MIN TEMP filter</div><p>The single most important filter. <span class="temp-hot-t">80+ hot</span> = call today. <span class="temp-warm-t">50–79 warm</span> = nurture list. All = everything including archived cool leads.</p></div></div>
@@ -290,12 +316,12 @@ footer a{color:var(--dim)}
 
 <!-- ================= 04 DOSSIER ================= -->
 <section id="dossier" class="rise d3">
-  <div class="snum">Section 04</div>
+  <div class="snum">Section 05</div>
   <h2>The dossier — reading one lead</h2>
   <p class="lede-p">Click any lead row and the dossier slides in. This is your pre-call intelligence: <strong>read it before dialing</strong>. The temperature bars show exactly why the lead scored what it did, and the evidence link is your conversation opener.</p>
   <figure>
     <img src="detail.jpg" alt="Lead dossier with numbered callouts">
-    <figcaption>Fig. 3 — Lead dossier. Everything the caller needs before dialing.</figcaption>
+    <figcaption>Fig. 5 — Lead dossier. Everything the caller needs before dialing.</figcaption>
   </figure>
   <div class="callouts">
     <div class="co"><div class="n">1</div><div class="b"><div class="t">Temperature breakdown</div><p>The four score components, each with its bar: event urgency (max 40), source credibility (max 20), verification strength (max 25), window fit (max 15). If a lead surprises you, the bars explain it.</p></div></div>
@@ -314,15 +340,15 @@ footer a{color:var(--dim)}
 
 <!-- ================= 05 HEATMAP ================= -->
 <section id="heatmap" class="rise d4">
-  <div class="snum">Section 05</div>
+  <div class="snum">Section 06</div>
   <h2>Heatmap — where demand concentrates</h2>
   <p class="lede-p">The state grid aggregates every event signal: company layoffs, plant closures, turning-65 cohorts. Darker cells = more concentrated need. Use it to decide <strong>where to spend agent hours</strong> and where a local marketing push will land hardest.</p>
   <figure>
     <img src="heatmap.jpg" alt="Heatmap view with numbered callouts">
-    <figcaption>Fig. 4 — Heatmap. Ten active states in this scan; ember = hottest.</figcaption>
+    <figcaption>Fig. 6 — Heatmap. Ten active states in this scan; ember = hottest.</figcaption>
   </figure>
   <div class="callouts">
-    <div class="co"><div class="n">1</div><div class="b"><div class="t">The grid</div><p>One cell per state. Color = heat (sum of event severities this scan). The number in the corner is the raw heat value. Hover any cell for the state name.</p></div></div>
+    <div class="co"><div class="n">1</div><div class="b"><div class="t">The grid</div><p>One cell per state, colored by heat (the sum of event severities in the current data). Hover or tap a cell for the state's heat value and the events driving it. On phones the map uses a compact layout and the zones list sits above it.</p></div></div>
     <div class="co"><div class="n">2</div><div class="b"><div class="t">Active states</div><p>States with events from the current data. Quiet states stay dark. A state can go hot from one big layoff (FedEx, 214 workers) or from its weekly turning-65 cohort.</p></div></div>
     <div class="co"><div class="n">3</div><div class="b"><div class="t">Legend</div><p>The ramp matches the app's temperature language: <span class="temp-hot-t">molten 90+</span>, <span class="temp-warm-t">warm 55+</span>, mint = cool. Same colors as lead temps — learn it once, read everything.</p></div></div>
     <div class="co"><div class="n">4</div><div class="b"><div class="t">Target zones</div><p>States ranked by heat, with the actual events driving each one. This is your priority list for the week: start calls at the top.</p></div></div>
@@ -336,12 +362,12 @@ footer a{color:var(--dim)}
 
 <!-- ================= 06 PLAYBOOK ================= -->
 <section id="playbook" class="rise d1">
-  <div class="snum">Section 06</div>
+  <div class="snum">Section 07</div>
   <h2>Playbook — the method, in-app</h2>
   <p class="lede-p">The fourth tab is the training manual, always one click away. New partner onboarding? Send them the app link and point them at this tab. It covers why the leads are hot, how temperature works, and the call scripts.</p>
   <figure>
     <img src="playbook.jpg" alt="Playbook view with numbered callouts">
-    <figcaption>Fig. 5 — Playbook tab. The agency-facing explainer.</figcaption>
+    <figcaption>Fig. 7 — Playbook tab. The agency-facing explainer.</figcaption>
   </figure>
   <div class="callouts">
     <div class="co"><div class="n">1</div><div class="b"><div class="t">The premise</div><p>People buy in the 60 days after a life event, not on a schedule. Every section after this builds on it.</p></div></div>
@@ -353,18 +379,18 @@ footer a{color:var(--dim)}
 
 <!-- ================= 07 WEBHOOK ================= -->
 <section id="webhook" class="rise d2">
-  <div class="snum">Section 07</div>
+  <div class="snum">Section 08</div>
   <h2>Webhook — hands-off delivery</h2>
-  <p class="lede-p">Want hot leads pushed into your CRM the moment they score instead of checking the app? Set the webhook once and every new <strong>80+ lead</strong> POSTs as JSON automatically.</p>
+  <p class="lede-p">Want hot leads pushed into your CRM the moment they score instead of checking the app? Set the webhook once and every new <strong>80+ lead</strong> POSTs as JSON automatically. Preset chips walk you through Zapier, Make, and HubSpot.</p>
   <figure>
     <img src="webhook.jpg" alt="Webhook modal with numbered callouts">
-    <figcaption>Fig. 6 — Webhook configuration, opened from the Leads toolbar.</figcaption>
+    <figcaption>Fig. 8 — Webhook configuration with CRM presets, opened from the Leads toolbar.</figcaption>
   </figure>
   <div class="callouts">
-    <div class="co"><div class="n">1</div><div class="b"><div class="t">Endpoint URL</div><p>Your CRM's inbound webhook URL (Zapier, Make, HubSpot, a custom script — anything that accepts a POST). Saved in your browser; the app remembers it across sessions.</p></div></div>
-    <div class="co"><div class="n">2</div><div class="b"><div class="t">SAVE</div><p>Stores the URL. From now on, scoring a new 80+ lead fires a delivery attempt automatically, logged in the pipeline log.</p></div></div>
-    <div class="co"><div class="n">3</div><div class="b"><div class="t">SEND TEST</div><p>Fires a sample payload so you can verify the connection end-to-end before trusting it. Check your CRM received it.</p></div></div>
-    <div class="co"><div class="n">4</div><div class="b"><div class="t">CLOSE</div><p>Dismiss without saving. Delivery attempts are fire-and-forget: a failed webhook never blocks lead processing.</p></div></div>
+    <div class="co"><div class="n">1</div><div class="b"><div class="t">CRM presets</div><p>One chip per platform. Tap Zapier, Make, or HubSpot and a toast walks you through that service's exact setup steps — create the hook, copy the URL, paste it here, then SEND TEST to map fields.</p></div></div>
+    <div class="co"><div class="n">2</div><div class="b"><div class="t">Endpoint URL</div><p>Your CRM's inbound webhook URL (Zapier, Make, HubSpot, a custom script — anything that accepts a POST). Saved in your browser; the app remembers it across sessions.</p></div></div>
+    <div class="co"><div class="n">3</div><div class="b"><div class="t">SAVE</div><p>Stores the URL. From now on, scoring a new 80+ lead fires a delivery attempt automatically, logged in the pipeline log.</p></div></div>
+    <div class="co"><div class="n">4</div><div class="b"><div class="t">SEND TEST</div><p>Fires a sample payload so you can verify the connection end-to-end before trusting it. Check your CRM received it.</p></div></div>
   </div>
   <div class="note">
     <div class="nt">Payload</div>
@@ -374,18 +400,20 @@ footer a{color:var(--dim)}
 
 <!-- ================= 08 REFERENCE ================= -->
 <section id="faq" class="rise d3">
-  <div class="snum">Section 08</div>
+  <div class="snum">Section 09</div>
   <h2>Reference — quick answers</h2>
   <table>
     <thead><tr><th>Question</th><th>Answer</th></tr></thead>
     <tbody>
       <tr><td>DEMO vs LIVE data?</td><td>DEMO leads carry a DEMO tag forever, whatever mode you later scan in. LIVE data only comes from real sources; failed sources show red with a reason — the app never fakes live data.</td></tr>
-      <tr><td>Where do leads live?</td><td>In your browser (localStorage). They survive refresh and restart. They don't sync between partners or machines — export to move them.</td></tr>
+      <tr><td>Where do leads live?</td><td>In your browser (localStorage) until team sync is on; then in the shared team store plus your browser. They survive refresh and restart. Use PULL to recover the team state on a new machine.</td></tr>
+      <tr><td>Do I need the team token?</td><td>Only to scan (which pushes new leads). Browsing, exporting, and status changes work with just the Team ID — your status edits ride along with the next writer's sync.</td></tr>
       <tr><td>A source shows red?</td><td>Common cause is rate limiting (Reddit bridge, GDELT). It recovers on its own; just scan again later. The other sources keep working meanwhile.</td></tr>
       <tr><td>Why 0 new signals?</td><td>You scanned recently and dedupe is doing its job, or the moment was quiet. Reddit rotates subreddits across scans — variety comes with successive scans.</td></tr>
       <tr><td>What's a good scan rhythm?</td><td>Twice daily. More is noise; less misses windows. The pipeline log tells you what each scan found.</td></tr>
       <tr><td>Best filter combo?</td><td>MIN TEMP 80 + EVENT layoff = call-today list. Add STATE to focus on your heatmap zones.</td></tr>
-      <tr><td>How do partners split work?</td><td>By state filter or by status pill: one works new while another works working. The status field is the handoff.</td></tr>
+      <tr><td>How do partners split work?</td><td>By state filter or by status pill: one works new while another works working. With sync on, the status field is the team's handoff — everyone sees who's on what.</td></tr>
+      <tr><td>Real enrichment vs simulated?</td><td>Simulated by default (fine for demos). Add API keys in Settings → Enrichment for real directory lookups and phone/email validation; lookups fall back to simulation on any miss.</td></tr>
       <tr><td>Rerun the self-tests?</td><td>Open the browser console and run <kbd>leadflow.test()</kbd> — 11 checks on the pattern engine, scorer, and dedupe.</td></tr>
     </tbody>
   </table>
@@ -397,9 +425,9 @@ footer a{color:var(--dim)}
 </section>
 
 <footer>
-  LEADFLOW RADAR · PARTNER GUIDE v1.0 — DEC 2026<br>
+  LEADFLOW RADAR · PARTNER GUIDE v1.1 — DEC 2026<br>
   App: <a href="../index.html">derrekaltr.github.io/Health-Insurance</a> · Source: <a href="https://github.com/derrekaltr/Health-Insurance">github.com/derrekaltr/Health-Insurance</a><br>
-  Guide uses live screenshots of the app in DEMO mode. Numbers in images are sample data.
+  Guide uses live screenshots of the app in DEMO mode. Numbers in images are sample data. v1.1 adds team sync, enrichment APIs, CRM presets, and the mobile heatmap.
 </footer>
 
 </div>
