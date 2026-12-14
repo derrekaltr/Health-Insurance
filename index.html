@@ -436,6 +436,52 @@ kbd{
   border-radius:999px;padding:8px 14px;font-family:var(--mono);font-size:12px;margin-bottom:14px;
 }
 .webhook-card .row{display:flex;gap:8px;justify-content:flex-end}
+.webhook-card .preset-row{display:flex;gap:6px;margin:-6px 0 14px}
+.preset-chip{
+  font-family:var(--mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;
+  border:1px solid var(--mint-dim);background:none;color:var(--mint);
+  border-radius:999px;padding:4px 12px;
+}
+.preset-chip:hover{background:var(--mint-wash)}
+.preset-chip.on{background:var(--mint);color:var(--on-mint)}
+
+/* settings modal */
+.settings-card{width:520px;max-height:86vh;overflow-y:auto}
+.settings-sec{margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--ink-line)}
+.settings-sec:last-of-type{border-bottom:none}
+.settings-lbl{
+  font-family:var(--sans);font-weight:700;font-size:13px;text-transform:uppercase;
+  letter-spacing:0.06em;color:var(--mint);margin-bottom:4px;
+}
+.settings-hint{font-size:12px;color:var(--faint);margin-bottom:10px;line-height:1.5}
+.settings-row{display:flex;gap:12px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.settings-sub{display:flex;flex-direction:column;gap:4px}
+.settings-sub input{
+  background:var(--ink-raise);border:1px solid var(--line2);color:var(--bone);
+  border-radius:6px;padding:7px 10px;font-family:var(--mono);font-size:11.5px;width:100%;
+}
+.settings-actions{display:flex;gap:8px;margin-top:4px}
+.tiny-lbl{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--dim);
+}
+.tiny-note{color:var(--faint);text-transform:none;letter-spacing:0;font-size:9px}
+.sync-ind{font-family:var(--mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase}
+.sync-ind.on{color:var(--mint)}
+.sync-ind.off{color:var(--faint)}
+.sync-ind.err{color:var(--danger)}
+.sync-detail{font-family:var(--mono);font-size:10px;color:var(--faint)}
+.switch{position:relative;display:inline-block;width:38px;height:22px;flex:0 0 auto}
+.switch input{opacity:0;width:0;height:0}
+.switch .slider{
+  position:absolute;inset:0;background:var(--ink-raise);border:1px solid var(--line2);
+  border-radius:999px;transition:.2s;
+}
+.switch .slider::before{
+  content:'';position:absolute;height:16px;width:16px;left:2px;top:2px;
+  background:var(--faint);border-radius:50%;transition:.2s;
+}
+.switch input:checked + .slider{background:var(--mint-wash);border-color:var(--mint-dim)}
+.switch input:checked + .slider::before{transform:translateX(16px);background:var(--mint)}
 
 /* ---------- responsive: tablet ---------- */
 @media (max-width:1100px){
@@ -491,6 +537,10 @@ kbd{
     <div class="sources-mini">
       <div class="lbl">SOURCES</div>
       <div id="sources-mini"></div>
+      <div id="rail-sync" style="display:none;margin-top:10px">
+        <div class="lbl" style="margin-bottom:4px">TEAM SYNC</div>
+        <div class="src-mini"><span class="dot" id="rail-sync-dot" style="background:var(--faint)"></span><span id="rail-sync-text" style="font-size:11px;color:var(--dim)">off</span></div>
+      </div>
     </div>
     <div class="foot">
       health insurance leads<br>at the moment of need<br><br>
@@ -507,7 +557,10 @@ kbd{
         <button class="live" data-mode="LIVE">LIVE</button>
         <button class="demo" data-mode="DEMO">DEMO</button>
       </div>
-      <button class="btn primary scan-btn" id="scan-btn">
+      <button class="btn" id="settings-btn" title="Settings" aria-label="Settings">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+    <button class="btn primary scan-btn" id="scan-btn">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M12 12 17 7"/></svg>
         <span id="scan-label">RUN SCAN</span>
       </button>
@@ -679,12 +732,74 @@ kbd{
     <div class="webhook-pop" id="webhook-pop" style="display:none">
       <div class="webhook-card">
         <h3>Hot-lead webhook</h3>
-        <p>POSTs each new 80+ lead as JSON the moment it scores. Point it at your CRM endpoint.</p>
+        <p>POSTs each new 80+ lead as JSON the moment it scores. Point it at your CRM endpoint, or pick a preset.</p>
         <input type="url" id="webhook-url" placeholder="https://your-crm.example/hook">
+        <div class="preset-row" id="webhook-presets">
+          <button class="preset-chip" data-preset="zapier">Zapier</button>
+          <button class="preset-chip" data-preset="make">Make</button>
+          <button class="preset-chip" data-preset="hubspot">HubSpot</button>
+        </div>
         <div class="row">
           <button class="btn" id="webhook-save">SAVE</button>
           <button class="btn" id="webhook-test">SEND TEST</button>
           <button class="btn" id="webhook-cancel">CLOSE</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="webhook-pop" id="settings-pop" style="display:none">
+      <div class="webhook-card settings-card">
+        <h3>Settings</h3>
+        <div class="settings-sec">
+          <div class="settings-lbl">Team sync</div>
+          <p class="settings-hint">Share one lead list across partners. Everyone reads; scans push new leads; status changes sync both ways. OFF keeps your leads local-only.</p>
+          <div class="settings-row">
+            <label class="switch"><input type="checkbox" id="sync-enabled"><span class="slider"></span></label>
+            <div class="settings-sub">
+              <span id="sync-status" class="sync-ind"></span>
+              <span class="sync-detail" id="sync-detail"></span>
+            </div>
+          </div>
+          <div class="settings-row sync-config" id="sync-config">
+            <div class="settings-sub" style="flex:1">
+              <label class="tiny-lbl">Team ID</label>
+              <input type="text" id="team-id" placeholder="ask the team owner" spellcheck="false">
+            </div>
+            <div class="settings-sub" style="flex:1">
+              <label class="tiny-lbl">Team token <span class="tiny-note">(only needed to scan/push)</span></label>
+              <input type="password" id="team-token" placeholder="optional for readers" spellcheck="false">
+            </div>
+          </div>
+          <div class="settings-actions">
+            <button class="btn" id="sync-now">SYNC NOW</button>
+            <button class="btn" id="sync-reset" title="Pull fresh from the team store, replacing local">PULL</button>
+          </div>
+        </div>
+        <div class="settings-sec">
+          <div class="settings-lbl">Enrichment APIs</div>
+          <p class="settings-hint">Leave blank to use the built-in simulated enricher. Add keys for real directory lookups and contact verification.</p>
+          <div class="settings-row">
+            <div class="settings-sub" style="flex:1">
+              <label class="tiny-lbl">Directory API key <span class="tiny-note">(searchpeoplefree / numlookup)</span></label>
+              <input type="password" id="enrich-dir-key" placeholder="optional" spellcheck="false">
+            </div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-sub" style="flex:1">
+              <label class="tiny-lbl">Phone validation API key <span class="tiny-note">(numverify)</span></label>
+              <input type="password" id="enrich-phone-key" placeholder="optional" spellcheck="false">
+            </div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-sub" style="flex:1">
+              <label class="tiny-lbl">Email validation API key <span class="tiny-note">(mailboxlayer / zerobounce)</span></label>
+              <input type="password" id="enrich-email-key" placeholder="optional" spellcheck="false">
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <button class="btn primary" id="settings-save">SAVE</button>
+          <button class="btn" id="settings-cancel">CLOSE</button>
         </div>
       </div>
     </div>
@@ -710,12 +825,17 @@ const S = {
   scanCount: 0,
   webhook: '',
   lastScanAt: null,
+  settings: {           // team sync + enrichment API keys
+    sync: { enabled: false, teamId: '', token: '' },
+    enrich: { dirKey: '', phoneKey: '', emailKey: '' },
+  },
 };
 function saveState(){
   try{
     localStorage.setItem(STORE_KEY, JSON.stringify({
       mode:S.mode, signals:S.signals.slice(0,400), leads:S.leads, events:S.events.slice(0,400),
       scanCount:S.scanCount, webhook:S.webhook, lastScanAt:S.lastScanAt,
+      settings:S.settings,
     }));
   }catch(e){/* storage full — non-fatal */}
 }
@@ -728,10 +848,117 @@ function loadState(){
       mode: d.mode||'DEMO', signals: d.signals||[], leads: d.leads||[],
       events: d.events||[], scanCount: d.scanCount||0, webhook: d.webhook||'',
       lastScanAt: d.lastScanAt||null,
+      settings: d.settings||S.settings,
     });
+    if(!S.settings.sync) S.settings.sync = {enabled:false,teamId:'',token:''};
+    if(!S.settings.enrich) S.settings.enrich = {dirKey:'',phoneKey:'',emailKey:''};
   }catch(e){/* corrupt store — start fresh */}
 }
 loadState();
+
+/* ================================================================
+   TEAM SYNC — shared lead store on a GitHub gist
+   Everyone reads the gist raw URL anonymously; the team token
+   (only needed on machines that scan) writes union-merges.
+   ================================================================ */
+const SYNC = {
+  _busy: false,
+  get gistRaw(){ return 'https://gist.githubusercontent.com/derrekaltr/' + (S.settings.sync.teamId||'') + '/raw'; },
+  get gistApi(){ return 'https://api.github.com/gists/' + (S.settings.sync.teamId||''); },
+  async read(){
+    const res = await fetch(this.gistRaw + '?t=' + Date.now(), {cache:'no-store'});
+    if(!res.ok) throw new Error('team store read: HTTP ' + res.status);
+    return await res.json();
+  },
+  async write(store){
+    if(!S.settings.sync.token) throw new Error('no team token (read-only)');
+    const res = await fetch(this.gistApi, {
+      method:'PATCH',
+      headers:{ 'Authorization':'token ' + S.settings.sync.token, 'Content-Type':'application/json' },
+      body: JSON.stringify({files:{'leadflow-shared.json':{content: JSON.stringify(store)}}}),
+    });
+    if(!res.ok) throw new Error('team store write: HTTP ' + res.status);
+  },
+  /* union-merge remote store into local; status changes last-touched-wins */
+  merge(remoteStore){
+    if(!remoteStore || !Array.isArray(remoteStore.leads)) return {added:0, updated:0};
+    const byId = new Map(S.leads.map(l => [l.id, l]));
+    let added = 0, updated = 0;
+    for(const rl of remoteStore.leads){
+      const local = byId.get(rl.id);
+      if(!local){ S.leads.push(rl); byId.set(rl.id, rl); added++; continue; }
+      const lt = (l)=> new Date(l._syncTouchedAt || l.enrichedAt || 0).getTime();
+      if(lt(rl) > lt(local)){ local.status = rl.status; updated++; }
+    }
+    return {added, updated};
+  },
+  toStore(){
+    return {
+      leads: S.leads.map(l => ({
+        id:l.id, name:l.name, state:l.state, event:l.event, source:l.source,
+        company:l.company, title:l.title, temp:l.temp, bucket:l.bucket,
+        detectedAt:l.detectedAt, enrichedAt:l.enrichedAt, evidenceUrl:l.evidenceUrl,
+        status:l.status, demo:!!l.demo, enr:l.enr,
+        _syncTouchedAt: l._syncTouchedAt || l.enrichedAt,
+      })),
+      updatedAt: nowISO(),
+    };
+  },
+  async pull(silent){
+    if(!S.settings.sync.enabled || SYNC._busy) return null;
+    try{
+      SYNC._busy = true;
+      const remote = await this.read();
+      const r = this.merge(remote);
+      if(r.added || r.updated){ saveState(); renderAll(); }
+      setSyncIndicator('on', r.added + ' new · ' + r.updated + ' updated from team');
+      if(!silent) toast('Team sync: +' + r.added + ' leads, ~' + r.updated + ' updated');
+      return r;
+    }catch(e){
+      setSyncIndicator('err', String(e.message).slice(0,60));
+      if(!silent) toast('Sync failed: ' + e.message);
+      return null;
+    }finally{ SYNC._busy = false; }
+  },
+  async push(){
+    if(!S.settings.sync.enabled || SYNC._busy) return null;
+    try{
+      SYNC._busy = true;
+      let remote = null;
+      try{ remote = await this.read(); }catch(e){/* first push to empty store */}
+      this.merge(remote);
+      await this.write(this.toStore());
+      setSyncIndicator('on', S.leads.length + ' leads shared');
+      return true;
+    }catch(e){
+      setSyncIndicator('err', String(e.message).slice(0,60));
+      return null;
+    }finally{ SYNC._busy = false; }
+  },
+  touch(lead){
+    lead._syncTouchedAt = nowISO();
+    if(S.settings.sync.enabled) this.push().catch(()=>{});
+  },
+};
+function setSyncIndicator(state, detail){
+  const el = $('#sync-status');
+  if(el){
+    el.className = 'sync-ind ' + (state==='on'?'on':(state==='err'?'err':'off'));
+    el.textContent = state==='on' ? 'CONNECTED' : (state==='err' ? 'ERROR' : 'OFF');
+    const d = $('#sync-detail');
+    if(d && detail) d.textContent = detail;
+  }
+  // rail mini indicator
+  const rail = $('#rail-sync');
+  if(rail){
+    rail.style.display = (S.settings.sync.enabled) ? 'block' : 'none';
+    const dot = $('#rail-sync-dot');
+    const txt = $('#rail-sync-text');
+    if(state==='on'){ dot.style.background='var(--mint)'; dot.style.boxShadow='0 0 6px rgba(182,242,229,.4)'; txt.textContent = detail || 'connected'; }
+    else if(state==='err'){ dot.style.background='var(--danger)'; txt.textContent = detail || 'error'; }
+    else { dot.style.background='var(--faint)'; dot.style.boxShadow='none'; txt.textContent='off'; }
+  }
+}
 
 /* ---------- utils ---------- */
 const $ = s => document.querySelector(s);
@@ -743,9 +970,9 @@ const rnd = (a,b) => a + Math.random()*(b-a);
 const rndInt = (a,b) => Math.floor(rnd(a,b+1));
 const pick = arr => arr[Math.floor(Math.random()*arr.length)];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-function toast(msg){
+function toast(msg, ms){
   const t = $('#toast'); t.textContent = msg; t.classList.add('show');
-  clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove('show'), 2600);
+  clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove('show'), ms || 2600);
 }
 function fmtDate(iso){ if(!iso) return '—'; const d=new Date(iso); return d.toLocaleDateString('en-US',{month:'short',day:'numeric'}); }
 function fmtPhone(p){ return p ? p.replace(/(\d{3})(\d{3})(\d{4})/, '($1) $2-$3') : '—'; }
@@ -848,16 +1075,58 @@ async function enrichDirectoryLookup(signal){
   const hit = Math.random() < 0.82;
   if(!hit) throw new Error('no directory match');
   const st = signal.state || signal.person.state || pick(STATES)[0];
+  // REAL mode: numverify-style directory API when a key is configured
+  const key = S.settings && S.settings.enrich && S.settings.enrich.dirKey;
+  if(key){
+    try{
+      const q = encodeURIComponent((signal.person.name||'').replace(/^\/u\//,'') + ' ' + (signal.state||''));
+      const res = await fetch('https://api.numlookupapi.com/v1/lookup?q=' + q, {
+        headers:{ 'apikey': key },
+      });
+      if(res.ok){
+        const d = await res.json();
+        if(d && (d.phone || d.email)){
+          return {
+            phone: d.phone || '', email: d.email || fakeEmail(signal.person.name),
+            city: d.city || fakeCity(st), state: st, realLookup: true,
+          };
+        }
+      }
+      // fall through to simulated on miss
+    }catch(e){ /* network fail → simulated fallback */ }
+  }
   return { phone: fakePhone(st), email: fakeEmail(signal.person.name), city: fakeCity(st), state:st };
 }
 /* line-type check */
 async function enrichVerifyPhone(enr){
+  const key = S.settings && S.settings.enrich && S.settings.enrich.phoneKey;
+  if(key && enr.phone){
+    try{
+      const res = await fetch('https://apilayer.net/api/validate?access_key=' + key + '&number=' + encodeURIComponent(enr.phone));
+      if(res.ok){
+        const d = await res.json();
+        if(d.valid === false) throw new Error('line check failed (api)');
+        return { phoneVerified:true, lineType: d.line_type || (d.carrier ? 'mobile' : 'landline'), realCheck: true };
+      }
+    }catch(e){ if(/line check/.test(String(e.message))) throw e; /* else fall back */ }
+  }
   await sleep(rnd(120,420));
   if(!enr.phone || Math.random() < 0.12) throw new Error('line check failed');
   return { phoneVerified:true, lineType: Math.random()<0.78 ? 'mobile' : 'landline' };
 }
 /* email deliverability */
 async function enrichVerifyEmail(enr){
+  const key = S.settings && S.settings.enrich && S.settings.enrich.emailKey;
+  if(key && enr.email){
+    try{
+      const res = await fetch('https://apilayer.net/api/check?access_key=' + key + '&email=' + encodeURIComponent(enr.email));
+      if(res.ok){
+        const d = await res.json();
+        if(d.format_valid === false || d.smtp_check === false) throw new Error('email check failed (api)');
+        return { emailVerified:true, realCheck: true };
+      }
+    }catch(e){ if(/email check/.test(String(e.message))) throw e; /* else fall back */ }
+  }
   await sleep(rnd(120,420));
   if(!enr.email || Math.random() < 0.15) throw new Error('email check failed');
   return { emailVerified:true };
@@ -1143,6 +1412,7 @@ async function runPipeline(opts){
   renderAll();
   setScanBtn(false);
   logLine('scan', 'sweep complete in ' + Math.round(performance.now()-t0) + 'ms — ' + made + ' leads enriched');
+  if(made && S.settings.sync.enabled) SYNC.push().then(ok => { if(ok) logLine('ok','team sync: pushed to shared store'); }).catch(()=>{});
   return {found: fresh.length, leads: made};
 }
 
@@ -1181,6 +1451,7 @@ async function runDemoPipeline(){
   saveState(); renderAll();
   setScanBtn(false);
   logLine('scan','demo sweep complete in ' + Math.round(performance.now()-t0) + 'ms — ' + made + ' leads');
+  if(made && S.settings.sync.enabled) SYNC.push().then(ok => { if(ok) logLine('ok','team sync: pushed to shared store'); }).catch(()=>{});
   return {found:fresh.length, leads:made};
 }
 
@@ -1481,6 +1752,7 @@ function openDetail(id){
   $('#detail').classList.add('open');
   $('#d-status').addEventListener('change', e => {
     l.status = e.target.value; saveState(); renderLeads();
+    SYNC.touch(l);  // stamp + push so partners see the change
   });
   $('#d-copy').addEventListener('click', () => {
     const txt = `${l.name} · ${l.enr.phone?fmtPhone(l.enr.phone):''} · ${l.enr.email||''}`;
@@ -1571,6 +1843,17 @@ function renderAll(){
 }
 
 /* ---------- boot ---------- */
+function openSettings(){
+  $('#sync-enabled').checked = S.settings.sync.enabled;
+  $('#team-id').value = S.settings.sync.teamId;
+  $('#team-token').value = S.settings.sync.token;
+  $('#enrich-dir-key').value = S.settings.enrich.dirKey;
+  $('#enrich-phone-key').value = S.settings.enrich.phoneKey;
+  $('#enrich-email-key').value = S.settings.enrich.emailKey;
+  $('#sync-config').style.opacity = S.settings.sync.enabled ? '1' : '.45';
+  setSyncIndicator(S.settings.sync.enabled ? 'on' : 'off', S.settings.sync.teamId ? 'team ' + S.settings.sync.teamId.slice(0,8) : 'no team id');
+  $('#settings-pop').style.display = 'flex';
+}
 function boot(){
   // mode pill
   $$('#mode-pill button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
@@ -1601,8 +1884,59 @@ function boot(){
   $('#d-close').addEventListener('click', () => $('#detail').classList.remove('open'));
   document.addEventListener('keydown', e => { if(e.key==='Escape') $('#detail').classList.remove('open'); });
 
+  // ---- settings modal ----
+  $('#settings-btn').addEventListener('click', openSettings);
+  $('#settings-cancel').addEventListener('click', () => $('#settings-pop').style.display='none');
+  $('#settings-save').addEventListener('click', () => {
+    S.settings.sync.enabled = $('#sync-enabled').checked;
+    S.settings.sync.teamId = $('#team-id').value.trim();
+    S.settings.sync.token = $('#team-token').value.trim();
+    S.settings.enrich.dirKey = $('#enrich-dir-key').value.trim();
+    S.settings.enrich.phoneKey = $('#enrich-phone-key').value.trim();
+    S.settings.enrich.emailKey = $('#enrich-email-key').value.trim();
+    saveState();
+    $('#settings-pop').style.display='none';
+    toast('Settings saved');
+    if(S.settings.sync.enabled) SYNC.pull().catch(()=>{});
+  });
+  $('#sync-enabled').addEventListener('change', e => {
+    $('#sync-config').style.opacity = e.target.checked ? '1' : '.45';
+  });
+  $('#sync-now').addEventListener('click', () => SYNC.pull());
+  $('#sync-reset').addEventListener('click', async () => {
+    // pull fresh: replace local leads with remote store
+    try{
+      const remote = await SYNC.read();
+      if(remote && Array.isArray(remote.leads)){
+        S.leads = remote.leads;
+        saveState(); renderAll();
+        toast('Pulled ' + S.leads.length + ' leads from team store');
+      } else toast('Team store empty');
+    }catch(e){ toast('Pull failed: ' + e.message); }
+  });
+
+  // ---- webhook presets ----
+  $$('#webhook-presets .preset-chip').forEach(b => b.addEventListener('click', () => {
+    const preset = b.dataset.preset;
+    let msg = '';
+    if(preset === 'zapier'){
+      msg = 'In Zapier: Create Zap → Webhooks by Zapier → Catch Hook (skip pickup). Copy the webhook URL it shows, paste it above, then SEND TEST here — Zapier will capture the lead shape.';
+    } else if(preset === 'make'){
+      msg = 'In Make: Create scenario → Webhooks → Custom webhook. Copy the URL it shows, paste it above, then SEND TEST here to map the fields.';
+    } else if(preset === 'hubspot'){
+      msg = 'In HubSpot: Settings → Integrations → Webhooks (or a workflow with "Trigger a webhook" action). Paste the endpoint above and SEND TEST. HubSpot expects JSON — the test payload is the exact lead shape.';
+    }
+    $('#webhook-url').placeholder = 'paste your ' + preset + ' hook URL here';
+    $$('#webhook-presets .preset-chip').forEach(x => x.classList.toggle('on', x === b));
+    toast(msg, 5200);
+  }));
+
   renderAll();
   logLine('scan','Leadflow Radar online — ' + S.mode + ' mode');
+  // team sync: pull on boot if enabled (readers and writers both stay fresh)
+  if(S.settings.sync.enabled && S.settings.sync.teamId){
+    SYNC.pull(true).then(r => { if(r && (r.added || r.updated)) logLine('ok','team sync: +' + r.added + ' new, ~' + r.updated + ' updated'); });
+  }
   if(S.mode==='DEMO' && !S.signals.length){
     // first visit: auto-run one demo scan so the app is never empty
     runScan();
