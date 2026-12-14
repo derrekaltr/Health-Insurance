@@ -339,7 +339,23 @@ select.d-status{
 
 /* ---------- heatmap view ---------- */
 .hm-grid-wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
-@media (max-width:1100px){.hm-grid-wrap{grid-template-columns:1fr}}
+@media (max-width:1100px){
+  .hm-grid-wrap{grid-template-columns:1fr}
+  .hm-grid-wrap > div:first-child{order:2}   /* zones first on small screens */
+  .hm-grid-wrap > div:last-child{order:1}
+  .map-hint{display:block}
+}
+/* phone: map goes 8-col (compact layout, no scroll needed) */
+@media (max-width:820px){
+  .us-grid{grid-template-columns:repeat(8,minmax(0,1fr)) !important;min-width:0 !important;gap:3px}
+  .map-scroll{overflow:visible}
+  .map-hint{display:none}
+}
+.map-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.map-hint{
+  display:none;font-family:var(--mono);font-size:9.5px;color:var(--faint);
+  text-transform:uppercase;letter-spacing:0.14em;margin-top:8px;
+}
 .us-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
 .us-cell{
   aspect-ratio:1.35;border-radius:3px;border:1px solid var(--ink-line);
@@ -349,10 +365,6 @@ select.d-status{
 }
 .us-cell:hover{border-color:var(--bone)}
 .us-cell.has{color:var(--ink)}
-.us-cell .n{
-  position:absolute;right:3px;bottom:1px;font-family:var(--mono);
-  font-size:8px;opacity:.8;
-}
 .hm-legend{display:flex;gap:14px;align-items:center;margin-top:14px;font-family:var(--mono);font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:0.1em}
 .hm-legend .swatch{width:22px;height:10px;border-radius:999px;display:inline-block;margin-right:5px;vertical-align:middle}
 .zone-row{
@@ -633,7 +645,10 @@ kbd{
           <div class="panel">
             <div class="panel-head">DEMAND MAP — events + turning-65 cohorts this week</div>
             <div style="padding:16px">
-              <div class="us-grid" id="us-grid"></div>
+              <div class="map-scroll">
+                <div class="us-grid" id="us-grid" style="min-width:560px"></div>
+              </div>
+              <div class="map-hint">swipe the map horizontally →</div>
               <div class="hm-legend">
                 <span><span class="swatch" style="background:var(--temp-molten)"></span>molten 90+</span>
                 <span><span class="swatch" style="background:var(--temp-hot)"></span>hot 75+</span>
@@ -1001,6 +1016,16 @@ const US_LAYOUT = [
   '','WV','VA','KY','MO','IA','NE','WY','WA','ID','MI','',
   '','NC','TN','AR','MS','AL','GA','SC','KS','UT','OR','NV',
   '','TX','LA','FL','OK','NM','AZ','CO','CA','','','',
+];
+// compact 8-col layout for phones (same states, coarser geography)
+const US_LAYOUT_MOBILE = [
+  'ME','VT','NH','','','','','',
+  'NY','MA','CT','RI','','','','',
+  'PA','NJ','OH','IN','IL','WI','MN','MT',
+  'WV','VA','KY','MO','IA','NE','SD','ND',
+  'NC','TN','AR','MS','AL','GA','MI','WA',
+  'SC','KS','OK','UT','WY','ID','OR','NV',
+  'TX','LA','FL','NM','AZ','CO','CA','',
 ];
 
 /* ================================================================
@@ -1772,23 +1797,29 @@ function renderHeatmap(){
     heat[ev.state] = (heat[ev.state]||0) + w;
   }
   const maxHeat = Math.max(1, ...Object.values(heat));
+  // phone (<820px) uses the compact 8-col layout
+  const layout = window.matchMedia('(max-width:820px)').matches ? US_LAYOUT_MOBILE : US_LAYOUT;
+  const cols = layout === US_LAYOUT_MOBILE ? 8 : 12;
   const seen = new Set();
   let cells = '';
-  for(const code of US_LAYOUT){
+  for(const code of layout){
     if(!code){ cells += '<div class="us-cell"></div>'; continue; }
     if(seen.has(code)){ continue; }
     seen.add(code);
     const h = heat[code]||0;
     const pct = h/maxHeat;
-    let bg = 'var(--bg2)', fg='var(--faint)', n='';
+    let bg = 'var(--bg2)', fg='var(--faint)';
     if(h>0){
-      n = (heat[code]).toFixed(0);
       if(pct>=0.75){ bg='var(--temp-molten)'; fg='#0A0F1C'; }
       else if(pct>=0.5){ bg='var(--temp-hot)'; fg='#0A0F1C'; }
       else if(pct>=0.25){ bg='var(--temp-warm)'; fg='#0A0F1C'; }
       else { bg='var(--temp-cold)'; fg='#0A0F1C'; }
     }
-    cells += `<div class="us-cell ${h>0?'has':''}" style="background:${bg};color:${fg}" data-st="${code}" title="${ST_NAME[code]}${h?': heat '+h.toFixed(1):''}">${code}<span class="n">${h>0?n:''}</span></div>`;
+    const evList = S.events.filter(e=>e.state===code).slice(0,3)
+      .map(e=>e.title.replace(/&/g,'&amp;').replace(/</g,'&lt;')).join(' \u2022 ');
+    cells += `<div class="us-cell ${h>0?'has':''}" style="background:${bg};color:${fg}" data-st="${code}"
+      title="${ST_NAME[code]}${h ? ' — heat ' + h.toFixed(1) + (evList ? '\n' + evList : '') : ''}"
+      aria-label="${ST_NAME[code]}${h ? ', heat ' + h.toFixed(1) : ', quiet'}">${code}</div>`;
   }
   grid.innerHTML = cells;
   // zones list
@@ -1930,6 +1961,12 @@ function boot(){
     $$('#webhook-presets .preset-chip').forEach(x => x.classList.toggle('on', x === b));
     toast(msg, 5200);
   }));
+
+  // re-render heatmap when crossing the phone breakpoint (layout switch)
+  window.addEventListener('resize', () => {
+    clearTimeout(window._hmRz);
+    window._hmRz = setTimeout(() => { if(activeView==='heatmap') renderHeatmap(); }, 150);
+  });
 
   renderAll();
   logLine('scan','Leadflow Radar online — ' + S.mode + ' mode');
