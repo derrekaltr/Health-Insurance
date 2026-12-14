@@ -215,10 +215,12 @@ footer a{color:var(--dim)}
   <a href="#radar"><span class="n">03</span><span class="t">Radar</span><span class="d">find leads</span></a>
   <a href="#leads"><span class="n">04</span><span class="t">Leads</span><span class="d">work leads</span></a>
   <a href="#dossier"><span class="n">05</span><span class="t">Dossier</span><span class="d">read a lead</span></a>
-  <a href="#heatmap"><span class="n">06</span><span class="t">Heatmap</span><span class="d">target zones</span></a>
-  <a href="#playbook"><span class="n">07</span><span class="t">Playbook</span><span class="d">method</span></a>
-  <a href="#webhook"><span class="n">08</span><span class="t">Webhook</span><span class="d">automation</span></a>
-  <a href="#faq"><span class="n">09</span><span class="t">Reference</span><span class="d">FAQ + tips</span></a>
+  <a href="#callsheet"><span class="n">06</span><span class="t">Call sheet</span><span class="d">print &amp; dial</span></a>
+  <a href="#heatmap"><span class="n">07</span><span class="t">Heatmap</span><span class="d">target zones</span></a>
+  <a href="#analytics"><span class="n">08</span><span class="t">Analytics</span><span class="d">what closes</span></a>
+  <a href="#playbook"><span class="n">09</span><span class="t">Playbook</span><span class="d">method</span></a>
+  <a href="#webhook"><span class="n">10</span><span class="t">Webhook</span><span class="d">automation</span></a>
+  <a href="#faq"><span class="n">11</span><span class="t">Reference</span><span class="d">FAQ + tips</span></a>
 </nav>
 
 <!-- ================= 01 QUICKSTART ================= -->
@@ -338,14 +340,38 @@ footer a{color:var(--dim)}
   </div>
 </section>
 
+<!-- ================= 06 CALL SHEET ================= -->
+<section id="callsheet" class="rise d2">
+  <div class="snum">Section 06</div>
+  <h2>Call sheet — print &amp; dial</h2>
+  <p class="lede-p">Every lead dossier has a <strong>CALL SHEET</strong> button. It opens a one-page dial-prep sheet with everything the caller needs, personalized from the lead — then prints clean on paper.</p>
+  <figure>
+    <img src="callsheet.jpg" alt="Call sheet with numbered callouts">
+    <figcaption>Fig. 6 — The call sheet, opened from a lead dossier.</figcaption>
+  </figure>
+  <div class="callouts">
+    <div class="co"><div class="n">1</div><div class="b"><div class="t">Header</div><p>Who the lead is, the trigger event, and the detection date. One glance tells you what conversation you're walking into.</p></div></div>
+    <div class="co"><div class="n">2</div><div class="b"><div class="t">Temperature + window tiles</div><p>The urgency in two numbers: how hot the lead is and how many days remain in the enrollment window. If the window tile is ember-red, call them first.</p></div></div>
+    <div class="co"><div class="n">3</div><div class="b"><div class="t">Contact block</div><p>Phone (with line type — mobiles answer differently), verified email, location, and the lead's current status.</p></div></div>
+    <div class="co"><div class="n">4</div><div class="b"><div class="t">Opening script</div><p>Auto-personalized from the trigger event — the layoff script references their company and city, the COBRA script quotes the amount from their own post. Eight templates cover every trigger type. Read it once, then say it naturally.</p></div></div>
+    <div class="co"><div class="n">5</div><div class="b"><div class="t">Evidence</div><p>The triggering post or notice with its link. Read this before dialing — knowing their story is the entire advantage.</p></div></div>
+    <div class="co"><div class="n">6</div><div class="b"><div class="t">Note lines</div><p>Ruled space for during-call notes: objections, spouse's name, the callback time.</p></div></div>
+    <div class="co"><div class="n">7</div><div class="b"><div class="t">PRINT / CLOSE</div><p>PRINT inverts the sheet to light mode for paper and opens the browser's print dialog — one lead per sheet, stack them for a call block. CLOSE returns to the app.</p></div></div>
+  </div>
+  <div class="note">
+    <div class="nt">The paper workflow</div>
+    <p>Filter Leads to <strong>80+ hot</strong>, open each dossier, CALL SHEET → PRINT. A stack of ten sheets is an hour of focused dialing without a screen between you and the phone. Update statuses back in the app afterward so Analytics sees the truth.</p>
+  </div>
+</section>
+
 <!-- ================= 05 HEATMAP ================= -->
 <section id="heatmap" class="rise d4">
-  <div class="snum">Section 06</div>
+  <div class="snum">Section 07</div>
   <h2>Heatmap — where demand concentrates</h2>
   <p class="lede-p">The state grid aggregates every event signal: company layoffs, plant closures, turning-65 cohorts. Darker cells = more concentrated need. Use it to decide <strong>where to spend agent hours</strong> and where a local marketing push will land hardest.</p>
   <figure>
     <img src="heatmap.jpg" alt="Heatmap view with numbered callouts">
-    <figcaption>Fig. 6 — Heatmap. Ten active states in this scan; ember = hottest.</figcaption>
+    <figcaption>Fig. 8 — Heatmap. Ten active states in this scan; ember = hottest.</figcaption>
   </figure>
   <div class="callouts">
     <div class="co"><div class="n">1</div><div class="b"><div class="t">The grid</div><p>One cell per state, colored by heat (the sum of event severities in the current data). Hover or tap a cell for the state's heat value and the events driving it. On phones the map uses a compact layout and the zones list sits above it.</p></div></div>
@@ -360,14 +386,36 @@ footer a{color:var(--dim)}
   </div>
 </section>
 
-<!-- ================= 06 PLAYBOOK ================= -->
+<!-- ================= 08 ANALYTICS ================= -->
+<section id="analytics" class="rise d3">
+  <div class="snum">Section 08</div>
+  <h2>Analytics — what actually closes</h2>
+  <p class="lede-p">The Analytics tab turns your statuses into strategy: which sources, triggers, and states produce leads that <strong>get marked sold</strong>. It's the feedback loop that tells you where to spend the next hour.</p>
+  <figure>
+    <img src="analytics.jpg" alt="Analytics tab with numbered callouts">
+    <figcaption>Fig. 7 — Analytics: the pulse plus close-rate breakdowns.</figcaption>
+  </figure>
+  <div class="callouts">
+    <div class="co"><div class="n">1</div><div class="b"><div class="t">The pulse</div><p>Four tiles: total leads, sold, close rate, and the average temperature of sold leads. That last one is your calibration check — sold leads should skew hot (80+). If they don't, the scoring needs a look.</p></div></div>
+    <div class="co"><div class="n">2</div><div class="b"><div class="t">By source</div><p>Reddit vs bot vs manual — which hunting ground closes. If one source dominates your sold column, work it harder; if one only produces passed leads, question it.</p></div></div>
+    <div class="co"><div class="n">3</div><div class="b"><div class="t">By trigger event</div><p>Layoff vs turning-65 vs new baby — the classic question answered with your own data. Expect the 60-day-window triggers to close faster than Medicare windows; the numbers will confirm or correct that.</p></div></div>
+    <div class="co"><div class="n">4</div><div class="b"><div class="t">By state</div><p>Where your agency actually wins. Pair with the Heatmap: heat shows where demand is; close rate shows where you convert it. High heat + high close rate = your hunting ground.</p></div></div>
+    <div class="co"><div class="n">5</div><div class="b"><div class="t">The fine print</div><p>Close rate = sold ÷ (sold + passed). Leads still new or working don't count yet — that's deliberate, so half-worked lists don't distort the picture. Mark honestly.</p></div></div>
+  </div>
+  <div class="note">
+    <div class="nt">The weekly review</div>
+    <p>Friday afternoon, five minutes: open Analytics, screenshot the three tables, and decide next week's focus. The Monday heatmap pick (Section 07) should be informed by this — target states where you close, not just where events cluster.</p>
+  </div>
+</section>
+
+<!-- ================= 09 PLAYBOOK ================= -->
 <section id="playbook" class="rise d1">
-  <div class="snum">Section 07</div>
+  <div class="snum">Section 09</div>
   <h2>Playbook — the method, in-app</h2>
   <p class="lede-p">The fourth tab is the training manual, always one click away. New partner onboarding? Send them the app link and point them at this tab. It covers why the leads are hot, how temperature works, and the call scripts.</p>
   <figure>
     <img src="playbook.jpg" alt="Playbook view with numbered callouts">
-    <figcaption>Fig. 7 — Playbook tab. The agency-facing explainer.</figcaption>
+    <figcaption>Fig. 9 — Playbook tab. The agency-facing explainer.</figcaption>
   </figure>
   <div class="callouts">
     <div class="co"><div class="n">1</div><div class="b"><div class="t">The premise</div><p>People buy in the 60 days after a life event, not on a schedule. Every section after this builds on it.</p></div></div>
@@ -379,12 +427,12 @@ footer a{color:var(--dim)}
 
 <!-- ================= 07 WEBHOOK ================= -->
 <section id="webhook" class="rise d2">
-  <div class="snum">Section 08</div>
+  <div class="snum">Section 10</div>
   <h2>Webhook — hands-off delivery</h2>
   <p class="lede-p">Want hot leads pushed into your CRM the moment they score instead of checking the app? Set the webhook once and every new <strong>80+ lead</strong> POSTs as JSON automatically. Preset chips walk you through Zapier, Make, and HubSpot.</p>
   <figure>
     <img src="webhook.jpg" alt="Webhook modal with numbered callouts">
-    <figcaption>Fig. 8 — Webhook configuration with CRM presets, opened from the Leads toolbar.</figcaption>
+    <figcaption>Fig. 10 — Webhook configuration with CRM presets, opened from the Leads toolbar.</figcaption>
   </figure>
   <div class="callouts">
     <div class="co"><div class="n">1</div><div class="b"><div class="t">CRM presets</div><p>One chip per platform. Tap Zapier, Make, or HubSpot and a toast walks you through that service's exact setup steps — create the hook, copy the URL, paste it here, then SEND TEST to map fields.</p></div></div>
@@ -400,7 +448,7 @@ footer a{color:var(--dim)}
 
 <!-- ================= 08 REFERENCE ================= -->
 <section id="faq" class="rise d3">
-  <div class="snum">Section 09</div>
+  <div class="snum">Section 11</div>
   <h2>Reference — quick answers</h2>
   <table>
     <thead><tr><th>Question</th><th>Answer</th></tr></thead>
@@ -413,6 +461,8 @@ footer a{color:var(--dim)}
       <tr><td>What's a good scan rhythm?</td><td>Twice daily. More is noise; less misses windows. The pipeline log tells you what each scan found.</td></tr>
       <tr><td>Best filter combo?</td><td>MIN TEMP 80 + EVENT layoff = call-today list. Add STATE to focus on your heatmap zones.</td></tr>
       <tr><td>How do partners split work?</td><td>By state filter or by status pill: one works new while another works working. With sync on, the status field is the team's handoff — everyone sees who's on what.</td></tr>
+      <tr><td>Best way to run a call block?</td><td>Filter Leads to 80+, open each lead's CALL SHEET, print the stack, dial from paper. Update statuses in the app afterward — Analytics reads them.</td></tr>
+      <tr><td>When does Analytics get interesting?</td><td>Once roughly 20+ leads have been worked to sold or passed. Below that the rates are noise; above it, the source/event/state tables start telling the truth.</td></tr>
       <tr><td>Real enrichment vs simulated?</td><td>Simulated by default (fine for demos). Add API keys in Settings → Enrichment for real directory lookups and phone/email validation; lookups fall back to simulation on any miss.</td></tr>
       <tr><td>Rerun the self-tests?</td><td>Open the browser console and run <kbd>leadflow.test()</kbd> — 11 checks on the pattern engine, scorer, and dedupe.</td></tr>
     </tbody>
@@ -425,9 +475,9 @@ footer a{color:var(--dim)}
 </section>
 
 <footer>
-  LEADFLOW RADAR · PARTNER GUIDE v1.1 — DEC 2026<br>
+  LEADFLOW RADAR · PARTNER GUIDE v1.2 — DEC 2026<br>
   App: <a href="../index.html">derrekaltr.github.io/Health-Insurance</a> · Source: <a href="https://github.com/derrekaltr/Health-Insurance">github.com/derrekaltr/Health-Insurance</a><br>
-  Guide uses live screenshots of the app in DEMO mode. Numbers in images are sample data. v1.1 adds team sync, enrichment APIs, CRM presets, and the mobile heatmap.
+  Guide uses live screenshots of the app in DEMO mode. Numbers in images are sample data. v1.1 added team sync, enrichment APIs, CRM presets, and the mobile heatmap. v1.2 adds call sheets and analytics.
 </footer>
 
 </div>
